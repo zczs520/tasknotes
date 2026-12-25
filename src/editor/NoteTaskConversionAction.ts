@@ -57,13 +57,11 @@ export function setupNoteTaskConversionActions(plugin: TaskNotesPlugin): () => v
 			}
 		);
 		action.addClass(CONVERT_ACTION_CLASS);
-		action.createSpan({
-			cls: "tasknotes-convert-note-action__label",
-			text:
-				plugin.i18n.getCurrentLocale() === "zh"
-					? "转为任务"
-					: plugin.i18n.translate("commands.convertCurrentNoteToTask.name"),
-		});
+		// Replace the default icon while keeping the native header action and tooltip.
+		action.textContent =
+			plugin.i18n.getCurrentLocale() === "zh"
+				? "转为任务"
+				: plugin.i18n.translate("commands.convertCurrentNoteToTask.name");
 		actions.set(view, action);
 	};
 

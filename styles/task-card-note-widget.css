@@ -3,36 +3,22 @@
 /* Ordinary notes expose conversion as a compact native header action instead
    of interrupting the document body with a full-width prompt. */
 .view-action.tasknotes-convert-note-action {
-    display: inline-flex;
     width: auto;
-    min-width: 92px;
-    height: 34px;
-    padding: 0 13px;
-    gap: 7px;
-    color: white;
-    background: #e9623b;
-    border: 1px solid #e9623b;
-    border-radius: 11px;
-    box-shadow: none;
-    font-size: 13px;
-    font-weight: 650;
+    color: var(--text-muted);
+    font-size: var(--font-ui-small);
+    white-space: nowrap;
+}
+
+.view-action.tasknotes-convert-note-action,
+.view-action.tasknotes-convert-note-action:hover,
+.view-action.tasknotes-convert-note-action:focus-visible {
+    background: transparent;
+    border: none;
 }
 
 .view-action.tasknotes-convert-note-action:hover,
 .view-action.tasknotes-convert-note-action:focus-visible {
-    color: white;
-    background: #d9532f;
-    border-color: #d9532f;
-    box-shadow: none;
-}
-
-.view-action.tasknotes-convert-note-action svg {
-    width: 15px;
-    height: 15px;
-}
-
-.tasknotes-convert-note-action__label {
-    white-space: nowrap;
+    color: var(--text-normal);
 }
 
 .task-card-note-widget {
