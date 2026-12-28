@@ -368,6 +368,9 @@ export const en: TranslationTree = {
 			columnTitle: "Untitled",
 			toggleSwimLane: 'Toggle swim lane "{swimLane}"',
 			reorderSwimLane: 'Drag to reorder swim lane "{swimLane}"',
+			defaultColumns: "Status columns",
+			projectColumns: "Project columns",
+			startTask: "Start task",
 			tagsLabel: "Tags",
 			timeFilter: {
 				ariaLabel: "Filter by {field}",
@@ -675,6 +678,7 @@ export const en: TranslationTree = {
 			},
 			kanban: {
 				enableSearchAndTimeFilter: "Enable search box and date filters",
+				projectColumns: "Show projects as columns and statuses as rows",
 				boardFullWidth: "Use full board width",
 				boardWidth: "Overall board width",
 				boardSideMargin: "Board side margin",

@@ -1,6 +1,7 @@
 import { App } from "obsidian";
 import TaskNotesPlugin from "../main";
 import { Reminder, TaskInfo } from "../types";
+import { prepareInteractiveControl } from "../ui/taskCardIndicators";
 import {
 	createUTCDateFromLocalCalendarDate,
 	getDatePart,
@@ -9,6 +10,46 @@ import {
 import { createTaskNotesLogger } from "../utils/tasknotesLogger";
 
 const tasknotesLogger = createTaskNotesLogger({ tag: "Bases/KanbanCardActions" });
+
+export function appendKanbanStartAction(
+	card: HTMLElement,
+	task: TaskInfo,
+	plugin: TaskNotesPlugin
+): void {
+	const current = plugin.statusManager.getStatusConfig(card.dataset.status ?? task.status);
+	if (current?.isCompleted || current?.isSkipped || current?.id === "in-progress") return;
+	const progress = plugin.statusManager
+		.getAllStatuses()
+		.find((status) => status.id === "in-progress");
+	if (!progress) return;
+
+	const button = card.createEl("button", {
+		cls: "tn-kanban-start-task",
+		text: plugin.i18n.translate("views.kanban.startTask"),
+		attr: { type: "button" },
+	});
+	prepareInteractiveControl(button);
+	button.addEventListener("click", (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+		if (button.disabled) return;
+		button.disabled = true;
+		void plugin
+			.updateTaskProperty(task, "status", progress.value, { silent: true })
+			.then(() => {
+				button.remove();
+				plugin.app.workspace.trigger("tasknotes:refresh-views");
+			})
+			.catch((error: unknown) => {
+				button.disabled = false;
+				tasknotesLogger.error("Failed to start Kanban task", {
+					category: "persistence",
+					operation: "start-kanban-task",
+					error,
+				});
+			});
+	});
+}
 
 export interface KanbanCardActionContext {
 	action: string;

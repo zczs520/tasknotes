@@ -655,14 +655,15 @@ body.theme-dark .tasknotes-plugin.tn-tasknotesKanban [data-status-tone="complete
 /* Search and date filter share one compact toolbar. */
 .tasknotes-plugin.tn-tasknotesKanban .tn-search-container {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
     padding: 8px 14px 0;
 }
 
 .tasknotes-plugin.tn-tasknotesKanban .tn-search-box {
-    flex: 1 1 240px;
-    min-width: 180px;
+    flex: 1 1 140px;
+    min-width: 120px;
     padding: 0;
 }
 
@@ -692,11 +693,38 @@ body.theme-dark .tasknotes-plugin.tn-tasknotesKanban [data-status-tone="complete
     box-shadow: none;
 }
 
+.tasknotes-plugin.tn-tasknotesKanban .task-card > button.tn-kanban-start-task {
+    align-self: flex-start;
+    margin: 6px 0 -3px -6px;
+    padding: 3px 6px;
+    height: auto;
+    font-size: var(--font-ui-smaller);
+    font-weight: var(--font-medium);
+    color: var(--text-accent);
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.tasknotes-plugin.tn-tasknotesKanban .task-card > button.tn-kanban-start-task:is(:hover, :focus-visible) {
+    color: var(--text-accent-hover);
+    background: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
+}
+
+.tasknotes-plugin.tn-tasknotesKanban .tn-kanban-layout-switch {
+    order: 1;
+}
+
+.tasknotes-plugin.tn-tasknotesKanban .tn-kanban-layout-switch,
 .tasknotes-plugin.tn-tasknotesKanban .tn-kanban-time-filter {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
     gap: 2px;
+    max-width: 100%;
     min-height: 40px;
     padding: 3px;
     overflow-x: auto;

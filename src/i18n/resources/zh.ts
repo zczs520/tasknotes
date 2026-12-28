@@ -362,6 +362,9 @@ export const zh: TranslationTree = {
 			columnTitle: "无标题",
 			toggleSwimLane: "展开或折叠泳道“{swimLane}”",
 			reorderSwimLane: "拖动以调整泳道“{swimLane}”的顺序",
+			defaultColumns: "状态分列",
+			projectColumns: "项目分列",
+			startTask: "开始任务",
 			tagsLabel: "标签",
 			timeFilter: {
 				ariaLabel: "按{field}筛选",
@@ -662,6 +665,7 @@ export const zh: TranslationTree = {
 			},
 			kanban: {
 				enableSearchAndTimeFilter: "启用搜索框和时间筛选",
+				projectColumns: "按项目分列，按状态分行",
 				boardFullWidth: "看板使用全宽",
 				boardWidth: "看板整体宽度",
 				boardSideMargin: "看板左右边距",

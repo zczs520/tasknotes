@@ -955,6 +955,9 @@
       "source": "72bc37ab7612afe4a788514cfb185cd1519bfe3c",
       "translation": "ea662911653994c5abfbd72ab03bb7ed503abc8e"
     },
+    "views.kanban.defaultColumns": null,
+    "views.kanban.projectColumns": null,
+    "views.kanban.startTask": null,
     "views.kanban.tagsLabel": {
       "source": "848eed0fbd5429f556b2982dec3ea87136e33e44",
       "translation": "848eed0fbd5429f556b2982dec3ea87136e33e44"
@@ -1535,6 +1538,7 @@
     "views.basesViewSettings.taskList.subGroupByPlaceholder": null,
     "views.basesViewSettings.taskList.defaultCollapsedState": null,
     "views.basesViewSettings.kanban.enableSearchAndTimeFilter": null,
+    "views.basesViewSettings.kanban.projectColumns": null,
     "views.basesViewSettings.kanban.boardFullWidth": null,
     "views.basesViewSettings.kanban.boardWidth": null,
     "views.basesViewSettings.kanban.boardSideMargin": null,
@@ -10275,6 +10279,9 @@
       "source": "72bc37ab7612afe4a788514cfb185cd1519bfe3c",
       "translation": "fe20bdd319cfe242698d026136452ca22f68780d"
     },
+    "views.kanban.defaultColumns": null,
+    "views.kanban.projectColumns": null,
+    "views.kanban.startTask": null,
     "views.kanban.tagsLabel": {
       "source": "848eed0fbd5429f556b2982dec3ea87136e33e44",
       "translation": "d830f4246090d5a2c2647ce5f622aa9e62dd472b"
@@ -10855,6 +10862,7 @@
     "views.basesViewSettings.taskList.subGroupByPlaceholder": null,
     "views.basesViewSettings.taskList.defaultCollapsedState": null,
     "views.basesViewSettings.kanban.enableSearchAndTimeFilter": null,
+    "views.basesViewSettings.kanban.projectColumns": null,
     "views.basesViewSettings.kanban.boardFullWidth": null,
     "views.basesViewSettings.kanban.boardWidth": null,
     "views.basesViewSettings.kanban.boardSideMargin": null,
@@ -19595,6 +19603,9 @@
       "source": "72bc37ab7612afe4a788514cfb185cd1519bfe3c",
       "translation": "041eddc831ca64dd38bcea29b12bc58ce5bfb863"
     },
+    "views.kanban.defaultColumns": null,
+    "views.kanban.projectColumns": null,
+    "views.kanban.startTask": null,
     "views.kanban.tagsLabel": {
       "source": "848eed0fbd5429f556b2982dec3ea87136e33e44",
       "translation": "e26c690ca57a3cd9f3b5ba1a396e84299da3f09d"
@@ -20175,6 +20186,7 @@
     "views.basesViewSettings.taskList.subGroupByPlaceholder": null,
     "views.basesViewSettings.taskList.defaultCollapsedState": null,
     "views.basesViewSettings.kanban.enableSearchAndTimeFilter": null,
+    "views.basesViewSettings.kanban.projectColumns": null,
     "views.basesViewSettings.kanban.boardFullWidth": null,
     "views.basesViewSettings.kanban.boardWidth": null,
     "views.basesViewSettings.kanban.boardSideMargin": null,
@@ -28915,6 +28927,9 @@
       "source": "72bc37ab7612afe4a788514cfb185cd1519bfe3c",
       "translation": "799900dfd33538ff60b7f299ada6afb23516e362"
     },
+    "views.kanban.defaultColumns": null,
+    "views.kanban.projectColumns": null,
+    "views.kanban.startTask": null,
     "views.kanban.tagsLabel": {
       "source": "848eed0fbd5429f556b2982dec3ea87136e33e44",
       "translation": "26fff73dfc904d36bd4a195fd03bac87b1c1db4a"
@@ -29495,6 +29510,7 @@
     "views.basesViewSettings.taskList.subGroupByPlaceholder": null,
     "views.basesViewSettings.taskList.defaultCollapsedState": null,
     "views.basesViewSettings.kanban.enableSearchAndTimeFilter": null,
+    "views.basesViewSettings.kanban.projectColumns": null,
     "views.basesViewSettings.kanban.boardFullWidth": null,
     "views.basesViewSettings.kanban.boardWidth": null,
     "views.basesViewSettings.kanban.boardSideMargin": null,
@@ -38235,6 +38251,9 @@
       "source": "72bc37ab7612afe4a788514cfb185cd1519bfe3c",
       "translation": "f5b9324690af35551b23db3fad679cb5d698757a"
     },
+    "views.kanban.defaultColumns": null,
+    "views.kanban.projectColumns": null,
+    "views.kanban.startTask": null,
     "views.kanban.tagsLabel": {
       "source": "848eed0fbd5429f556b2982dec3ea87136e33e44",
       "translation": "104dbb78fed035db47029eb9c1e76e3d039375c8"
@@ -38815,6 +38834,7 @@
     "views.basesViewSettings.taskList.subGroupByPlaceholder": null,
     "views.basesViewSettings.taskList.defaultCollapsedState": null,
     "views.basesViewSettings.kanban.enableSearchAndTimeFilter": null,
+    "views.basesViewSettings.kanban.projectColumns": null,
     "views.basesViewSettings.kanban.boardFullWidth": null,
     "views.basesViewSettings.kanban.boardWidth": null,
     "views.basesViewSettings.kanban.boardSideMargin": null,
@@ -47555,6 +47575,9 @@
       "source": "72bc37ab7612afe4a788514cfb185cd1519bfe3c",
       "translation": "489d1b5951540cb516627cb7aadc66c796e25b78"
     },
+    "views.kanban.defaultColumns": null,
+    "views.kanban.projectColumns": null,
+    "views.kanban.startTask": null,
     "views.kanban.tagsLabel": {
       "source": "848eed0fbd5429f556b2982dec3ea87136e33e44",
       "translation": "848eed0fbd5429f556b2982dec3ea87136e33e44"
@@ -48135,6 +48158,7 @@
     "views.basesViewSettings.taskList.subGroupByPlaceholder": null,
     "views.basesViewSettings.taskList.defaultCollapsedState": null,
     "views.basesViewSettings.kanban.enableSearchAndTimeFilter": null,
+    "views.basesViewSettings.kanban.projectColumns": null,
     "views.basesViewSettings.kanban.boardFullWidth": null,
     "views.basesViewSettings.kanban.boardWidth": null,
     "views.basesViewSettings.kanban.boardSideMargin": null,
@@ -56875,6 +56899,9 @@
       "source": "72bc37ab7612afe4a788514cfb185cd1519bfe3c",
       "translation": "66453bdbebb009aa32b79a329db48aea5350797d"
     },
+    "views.kanban.defaultColumns": null,
+    "views.kanban.projectColumns": null,
+    "views.kanban.startTask": null,
     "views.kanban.tagsLabel": {
       "source": "848eed0fbd5429f556b2982dec3ea87136e33e44",
       "translation": "5e52520af44e38fb9f11292b7215841854a01d1e"
@@ -57455,6 +57482,7 @@
     "views.basesViewSettings.taskList.subGroupByPlaceholder": null,
     "views.basesViewSettings.taskList.defaultCollapsedState": null,
     "views.basesViewSettings.kanban.enableSearchAndTimeFilter": null,
+    "views.basesViewSettings.kanban.projectColumns": null,
     "views.basesViewSettings.kanban.boardFullWidth": null,
     "views.basesViewSettings.kanban.boardWidth": null,
     "views.basesViewSettings.kanban.boardSideMargin": null,
@@ -66276,6 +66304,18 @@
       "source": "72bc37ab7612afe4a788514cfb185cd1519bfe3c",
       "translation": "70f3b2c391a86025ecf50a4d2e6c8bad53297c28"
     },
+    "views.kanban.defaultColumns": {
+      "source": "f400661a8908fd0331f049d6949ee301245b6699",
+      "translation": "b83f4bf72167d073055ea0dcd98349a18b2d0d91"
+    },
+    "views.kanban.projectColumns": {
+      "source": "4cddcdada7fbf30c8c954c4e2c0379853d6156fc",
+      "translation": "a4bcec959e0089e80efbff08c793e818ba8ac859"
+    },
+    "views.kanban.startTask": {
+      "source": "348ae0e4a1bd4c75ef30183335ea768dd38ea1df",
+      "translation": "154a304e87376e5f88bf3a0ffab8e07bbb4d2ea6"
+    },
     "views.kanban.tagsLabel": {
       "source": "848eed0fbd5429f556b2982dec3ea87136e33e44",
       "translation": "ae0a7afecee1e83d27e322e287cb9bf351ea0018"
@@ -67071,6 +67111,10 @@
     "views.basesViewSettings.kanban.enableSearchAndTimeFilter": {
       "source": "20f95f250c1879e88201adb00f06e592d68a5220",
       "translation": "4b3ea7af6abf12fcc7596316dcf9e92da87b608f"
+    },
+    "views.basesViewSettings.kanban.projectColumns": {
+      "source": "991a51e3f3889ba070beb07643aeb38f91f77db1",
+      "translation": "fbcc79ae022307aae2fc40736fdd38fd07334370"
     },
     "views.basesViewSettings.kanban.boardFullWidth": {
       "source": "7d02ca0a5e1152d4e977b8e7bdc0fbcb1845a9de",

@@ -122,6 +122,12 @@ export async function registerBasesTaskList(plugin: TaskNotesPlugin): Promise<vo
 					factory: buildKanbanViewFactory(plugin),
 					options: (config) => [
 						{
+							type: "toggle",
+							key: "projectColumns",
+							displayName: t("kanban.projectColumns"),
+							default: false,
+						},
+						{
 							type: "property",
 							key: "swimLane",
 							displayName: t("kanban.swimLane"),

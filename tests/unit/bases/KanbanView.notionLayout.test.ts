@@ -67,7 +67,8 @@ describe("TaskNotes Kanban Notion-style layout", () => {
 		const source = readRepoFile("src/bases/KanbanView.ts");
 
 		expect(source).toContain('cls: "kanban-view__swimlane-section"');
-		expect(source).toContain("this.collapsedSwimLanes.add(swimLaneKey)");
+		expect(source).toContain("const collapseKey = JSON.stringify([this.swimLanePropertyId, swimLaneKey])");
+		expect(source).toContain("this.collapsedSwimLanes.add(collapseKey)");
 		expect(source).toContain("this.setupSwimLaneSectionDragHandlers");
 		expect(source).toContain('this.config.set("swimLaneOrder"');
 		expect(source).toContain("showSecondaryBadges: false");

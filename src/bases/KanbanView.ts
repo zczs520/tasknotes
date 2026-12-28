@@ -28,7 +28,11 @@ import {
 	buildSortOrderUpdateMap,
 	movePathsRelativeToTarget,
 } from "./manualOrderState";
-import { getKanbanTaskActionDate, handleKanbanCardAction } from "./kanbanCardActions";
+import {
+	appendKanbanStartAction,
+	getKanbanTaskActionDate,
+	handleKanbanCardAction,
+} from "./kanbanCardActions";
 import { clearStaticStyleClasses } from "../utils/staticStyleClasses";
 import { setElementDragImage } from "../utils/dragImage";
 import {
@@ -68,6 +72,7 @@ import {
 	findKanbanStatusConfigForGroupKey,
 	formatKanbanColumnCount,
 	getKanbanColumnTaskCounts,
+	getConfiguredKanbanOrder,
 	getKanbanListPropertyValue,
 	getKanbanStatusGroupKeyAliases,
 	getKanbanSwimLaneKeys,
@@ -79,12 +84,17 @@ import {
 	normalizeKanbanWipLimitsConfig,
 	normalizePinnedColumnConfig,
 	shouldRenderKanbanColumn,
+	valueToKanbanListGroupKeys,
 } from "./kanbanGrouping";
 import { createTaskNotesLogger } from "../utils/tasknotesLogger";
 import { renderGoalProgressPanel, type GoalStripState } from "../ui/goals/GoalProgressPanel";
 import { findGoalForTags, parseGoalTarget } from "../goals/goalCalculations";
 import { buildTimeStatisticsSegments, getTimeStatisticsRange } from "../utils/timeStatistics";
-import { filterVisibleSwimLanes, syncAvailableSwimLanes } from "./kanbanSwimLaneVisibility";
+import {
+	filterVisibleSwimLanes,
+	isSwimLaneVisible,
+	syncAvailableSwimLanes,
+} from "./kanbanSwimLaneVisibility";
 import {
 	filterKanbanTasksByTime,
 	getKanbanTimeRange,
@@ -306,6 +316,8 @@ export class KanbanView extends BasesViewBase {
 
 	// View options (accessed via BasesViewConfig)
 	private swimLanePropertyId: string | null = null;
+	private projectColumnProperty: string | null = null;
+	private layoutSwitch: HTMLElement | null = null;
 	private columnWidth = 280;
 	private boardFullWidth = false;
 	private boardWidth = DEFAULT_KANBAN_BOARD_WIDTH;
@@ -415,10 +427,22 @@ export class KanbanView extends BasesViewBase {
 		}
 
 		try {
-			this.swimLanePropertyId =
+			const configuredLane =
 				this.config.get("swimLane") === undefined
 					? "note.tags"
 					: this.config.getAsPropertyId("swimLane");
+			const projectMode = this.config.get("projectColumns") === true;
+			this.projectColumnProperty = projectMode
+				? configuredLane &&
+					["tags", "projects", this.plugin.fieldMapper.toUserField("projects")].includes(
+						stripPropertyPrefix(configuredLane)
+					)
+					? configuredLane
+					: "note.tags"
+				: null;
+			this.swimLanePropertyId = projectMode
+				? `note.${this.plugin.fieldMapper.toUserField("status")}`
+				: configuredLane;
 			this.columnWidth = (this.config.get("columnWidth") as number) || 280;
 			const boardLayout = normalizeKanbanBoardLayout(
 				this.config.get("boardFullWidth"),
@@ -450,6 +474,12 @@ export class KanbanView extends BasesViewBase {
 				this.config.get("swimLaneOrder") ?? this.config.get("swimLaneOrders")
 			);
 			this.hideEmptySwimLanes = this.config.get("hideEmptySwimLanes") === true;
+			if (this.projectColumnProperty) {
+				// Project columns use the existing list values, never Bases' status groups.
+				this.explodeListColumns = true;
+				this.pinnedColumns = [];
+				this.wipLimits = {};
+			}
 			this.cardLayout = normalizeKanbanCardLayout(this.config.get("cardLayout"));
 
 			// Read enableSearch toggle (default: false for backward compatibility)
@@ -526,6 +556,49 @@ export class KanbanView extends BasesViewBase {
 			all: this.plugin.i18n.translate("views.kanban.timeFilter.all"),
 			custom: this.plugin.i18n.translate("views.kanban.timeFilter.custom"),
 		};
+	}
+
+	private setupLayoutSwitch(): void {
+		if (!this.enableSearch || !this.searchContainerEl) {
+			this.layoutSwitch?.remove();
+			this.layoutSwitch = null;
+			return;
+		}
+		if (!this.layoutSwitch || this.layoutSwitch.parentElement !== this.searchContainerEl) {
+			const group = this.searchContainerEl.createDiv({
+				cls: "tn-kanban-layout-switch",
+				attr: {
+					role: "group",
+					"aria-label": this.plugin.i18n.translate(
+						"views.basesViewSettings.kanban.projectColumns"
+					),
+				},
+			});
+			this.layoutSwitch = group;
+			for (const mode of ["default", "project"]) {
+				const button = group.createEl("button", {
+					cls: "tn-kanban-time-filter__button",
+					attr: { type: "button", "data-layout": mode },
+					text: this.plugin.i18n.translate(
+						mode === "project"
+							? "views.kanban.projectColumns"
+							: "views.kanban.defaultColumns"
+					),
+				});
+				button.addEventListener("click", () => {
+					const project = mode === "project";
+					if (project === Boolean(this.projectColumnProperty)) return;
+					this.config.set("projectColumns", project);
+					void this.render();
+				});
+			}
+		}
+		for (const button of this.layoutSwitch.querySelectorAll("button")) {
+			const selected =
+				(button.dataset.layout === "project") === Boolean(this.projectColumnProperty);
+			button.classList.toggle("is-active", selected);
+			button.setAttribute("aria-pressed", String(selected));
+		}
 	}
 
 	private setupTimeFilterControls(): void {
@@ -886,6 +959,7 @@ export class KanbanView extends BasesViewBase {
 		if (this.rootElement) {
 			this.setupSearch(this.rootElement);
 			this.setupTimeFilterControls();
+			this.setupLayoutSwitch();
 		}
 
 		let savedState: unknown;
@@ -997,7 +1071,8 @@ export class KanbanView extends BasesViewBase {
 					allGroups,
 					candidateTasks,
 					pathToProps,
-					groupByPropertyId
+					groupByPropertyId,
+					taskNotes
 				);
 			} else {
 				await this.renderFlat(groups, allGroups);
@@ -1015,6 +1090,7 @@ export class KanbanView extends BasesViewBase {
 	}
 
 	private getGroupByPropertyId(): string | null {
+		if (this.projectColumnProperty) return this.projectColumnProperty;
 		// IMPORTANT: Public API doesn't expose groupBy property!
 		// Must use internal API to detect if groupBy is configured.
 		// We can't rely on isGrouped() because it returns false when all items have null values.
@@ -1435,9 +1511,14 @@ export class KanbanView extends BasesViewBase {
 			this.getCardOptions()
 		);
 		cardWrapper.appendChild(card);
-		this.decorateGoalAttribution(card, task);
+		this.appendCardFooter(card, task);
 		this.setupCardDragHandlers(cardWrapper, task);
 		return cardWrapper;
+	}
+
+	private appendCardFooter(card: HTMLElement, task: TaskInfo): void {
+		this.decorateGoalAttribution(card, task);
+		appendKanbanStartAction(card, task, this.plugin);
 	}
 
 	private decorateGoalAttribution(card: HTMLElement, task: TaskInfo): void {
@@ -1713,6 +1794,11 @@ export class KanbanView extends BasesViewBase {
 		task: TaskInfo,
 		pathToProps: Map<string, Record<string, unknown>>
 	): string[] {
+		if (this.projectColumnProperty && this.swimLanePropertyId) {
+			return [
+				this.canonicalizeConfiguredGroupKey(task.status || "None", this.swimLanePropertyId),
+			];
+		}
 		return getKanbanSwimLaneKeys({
 			task,
 			pathToProps,
@@ -1894,7 +1980,8 @@ export class KanbanView extends BasesViewBase {
 		allGroups: Map<string, TaskInfo[]>,
 		allTasksForCandidateScopes: TaskInfo[],
 		pathToProps: Map<string, Record<string, unknown>>,
-		groupByPropertyId: string
+		groupByPropertyId: string,
+		boardTasks: TaskInfo[] = allTasksForCandidateScopes
 	): Promise<void> {
 		if (!this.swimLanePropertyId) return;
 		this.sortScopeTaskPaths.clear();
@@ -1924,6 +2011,42 @@ export class KanbanView extends BasesViewBase {
 
 		// Apply column ordering
 		const columnKeys = Array.from(groups.keys());
+		if (this.projectColumnProperty) {
+			// Date/search filters restrict cards, not the project's configuration or creation targets.
+			const property = stripPropertyPrefix(groupByPropertyId);
+			const projects = new Set<string>();
+			for (const task of boardTasks) {
+				const value = this.getListPropertyValue(task, property, pathToProps);
+				for (const key of valueToKanbanListGroupKeys(value)) projects.add(key);
+			}
+			const manualOrder = getConfiguredKanbanOrder(this.columnOrders, groupByPropertyId);
+			const available = this.applyColumnOrder(
+				groupByPropertyId,
+				[...projects],
+				manualOrder?.length ? this.columnOrders : this.swimLaneOrders
+			);
+			syncAvailableSwimLanes(this.config, available);
+			const visibleKeys = available.filter(
+				(key) =>
+					(!this.hideEmptyColumns || groups.has(key)) &&
+					isSwimLaneVisible(this.config, key)
+			);
+			const rows = this.applySwimLaneOrderToMap(
+				this.swimLanePropertyId,
+				swimLanes,
+				visibleKeys
+			);
+			for (const [status, columns] of rows) {
+				if (!visibleKeys.some((key) => columns.get(key)?.length)) rows.delete(status);
+			}
+			if (!manualOrder?.length) {
+				// Match the filtered header counts. Stable ties retain the original lane order.
+				const counts = getKanbanColumnTaskCounts(rows, visibleKeys);
+				visibleKeys.sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0));
+			}
+			await this.renderSwimLaneTable(rows, visibleKeys, pathToProps, groupByPropertyId);
+			return;
+		}
 		const orderedKeys = this.applyColumnOrder(groupByPropertyId, columnKeys);
 		const availableSwimLaneKeys = this.applySwimLaneOrder(
 			this.swimLanePropertyId,
@@ -2053,7 +2176,8 @@ export class KanbanView extends BasesViewBase {
 					swimLane: this.getGroupDisplayTitle(swimLaneKey, this.swimLanePropertyId),
 				})
 			);
-			const isCollapsed = this.collapsedSwimLanes.has(swimLaneKey);
+			const collapseKey = JSON.stringify([this.swimLanePropertyId, swimLaneKey]);
+			const isCollapsed = this.collapsedSwimLanes.has(collapseKey);
 			section.classList.toggle("kanban-view__swimlane-section--collapsed", isCollapsed);
 			const toggle = heading.createEl("button", {
 				cls: "kanban-view__swimlane-toggle clickable-icon",
@@ -2069,8 +2193,8 @@ export class KanbanView extends BasesViewBase {
 			this.renderGroupTitleWrapper(titleEl, swimLaneKey, true);
 
 			// Count total tasks in this swimlane
-			const totalTasks = Array.from(columns.values()).reduce(
-				(sum, tasks) => sum + tasks.length,
+			const totalTasks = columnKeys.reduce(
+				(sum, key) => sum + (columns.get(key)?.length ?? 0),
 				0
 			);
 			heading.createEl("div", {
@@ -2092,9 +2216,9 @@ export class KanbanView extends BasesViewBase {
 					"kanban-view__swimlane-section--collapsed"
 				);
 				if (collapsed) {
-					this.collapsedSwimLanes.add(swimLaneKey);
+					this.collapsedSwimLanes.add(collapseKey);
 				} else {
-					this.collapsedSwimLanes.delete(swimLaneKey);
+					this.collapsedSwimLanes.delete(collapseKey);
 				}
 				toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
 				setIcon(toggle, collapsed ? "chevron-right" : "chevron-down");
@@ -2158,7 +2282,7 @@ export class KanbanView extends BasesViewBase {
 						);
 
 						cardWrapper.appendChild(card);
-						this.decorateGoalAttribution(card, task);
+						this.appendCardFooter(card, task);
 						this.currentTaskElements.set(task.path, cardWrapper);
 						this.taskInfoCache.set(task.path, task);
 
@@ -2418,7 +2542,7 @@ export class KanbanView extends BasesViewBase {
 
 				const card = createTaskCard(task, this.plugin, visibleProperties, cardOptions);
 				cardWrapper.appendChild(card);
-				this.decorateGoalAttribution(card, task);
+				this.appendCardFooter(card, task);
 
 				this.taskInfoCache.set(task.path, task);
 				this.setupCardDragHandlers(cardWrapper, task);
@@ -2458,7 +2582,7 @@ export class KanbanView extends BasesViewBase {
 				const card = createTaskCard(task, this.plugin, visibleProperties, cardOptions);
 
 				cardWrapper.appendChild(card);
-				this.decorateGoalAttribution(card, task);
+				this.appendCardFooter(card, task);
 
 				this.taskInfoCache.set(task.path, task);
 				this.setupCardDragHandlers(cardWrapper, task);
@@ -2485,7 +2609,7 @@ export class KanbanView extends BasesViewBase {
 			const card = createTaskCard(task, this.plugin, visibleProperties, cardOptions);
 
 			cardWrapper.appendChild(card);
-			this.decorateGoalAttribution(card, task);
+			this.appendCardFooter(card, task);
 			this.currentTaskElements.set(task.path, cardWrapper);
 			this.taskInfoCache.set(task.path, task);
 
@@ -4679,6 +4803,13 @@ export class KanbanView extends BasesViewBase {
 	}
 
 	private getGroupDisplayTitle(title: string, propertyId?: string | null): string {
+		if (
+			this.projectColumnProperty &&
+			propertyId === this.projectColumnProperty &&
+			title === "None"
+		) {
+			return this.plugin.i18n.translate("views.kanban.noProject");
+		}
 		if (!propertyId) {
 			return title;
 		}
@@ -4785,11 +4916,15 @@ export class KanbanView extends BasesViewBase {
 		this.setEphemeralState(savedState);
 	}
 
-	private applyColumnOrder(groupBy: string, actualKeys: string[]): string[] {
+	private applyColumnOrder(
+		groupBy: string,
+		actualKeys: string[],
+		columnOrders = this.columnOrders
+	): string[] {
 		return applyKanbanColumnOrder({
 			groupBy,
 			actualKeys,
-			columnOrders: this.columnOrders,
+			columnOrders,
 			hideEmptyColumns: this.hideEmptyColumns,
 			pinnedColumns: this.pinnedColumns,
 			isPriorityField: (propertyId) => this.isPropertyField(propertyId, "priority"),
@@ -4879,8 +5014,9 @@ export class KanbanView extends BasesViewBase {
 		const now = new Date();
 		const targetDate = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
 
-		// Hide status indicators on cards when consolidation is enabled and grouped by status
-		const hideStatusIndicator = this.consolidateStatusIcon && this.isGroupedByStatus();
+		const hideStatusIndicator =
+			Boolean(this.projectColumnProperty) ||
+			(this.consolidateStatusIcon && this.isGroupedByStatus());
 
 		return this.buildTaskCardOptions({
 			layout: this.cardLayout,
@@ -5061,6 +5197,8 @@ export class KanbanView extends BasesViewBase {
 		this.cleanupFloatingDragPreview();
 		this.timeFilterControls?.destroy();
 		this.timeFilterControls = null;
+		this.layoutSwitch?.remove();
+		this.layoutSwitch = null;
 		this.destroyColumnScrollers();
 		this.currentTaskElements.clear();
 		this.taskInfoCache.clear();
