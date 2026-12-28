@@ -302,7 +302,15 @@ export const ja: TranslationTree = {
 				failedToInitialize: "カレンダーの初期化に失敗しました",
 			},
 		},
+		basesViewSettings: {
+			kanban: {
+				projectColumns: "プロジェクトを列、ステータスを行に表示",
+			},
+		},
 		kanban: {
+			defaultColumns: "ステータス別",
+			projectColumns: "プロジェクト別",
+			startTask: "タスクを開始",
 			title: "カンバン",
 			newTask: "新しいタスク",
 			addCard: "+ カードを追加",

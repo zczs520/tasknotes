@@ -34,13 +34,3 @@ When a change has user-facing documentation, include a canonical tasknotes.dev l
 ```
 
 -->
-
-## Added
-
-- Added a project layout to Kanban. Use the toolbar to switch between the original board and project columns with status rows while keeping search and date filters.
-- Added a Start task action below the weekly summary on Kanban cards. It moves the task directly to In progress. Project columns now omit the redundant status circle.
-- Project columns now default to the highest visible task count first. Manually arranged columns keep their order.
-
-## Fixed
-
-- Fixed a large gap in the Markdown editor when in-document backlinks were enabled. Backlinks now appear below the note body and time entries.

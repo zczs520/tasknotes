@@ -309,7 +309,15 @@ export const fr: TranslationTree = {
 				failedToInitialize: "Échec de l'initialisation du calendrier",
 			},
 		},
+		basesViewSettings: {
+			kanban: {
+				projectColumns: "Afficher les projets en colonnes et les statuts en lignes",
+			},
+		},
 		kanban: {
+			defaultColumns: "Par statut",
+			projectColumns: "Par projet",
+			startTask: "Démarrer la tâche",
 			title: "Tableau Kanban",
 			newTask: "Nouvelle tâche",
 			addCard: "+ Ajouter une carte",

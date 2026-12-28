@@ -304,7 +304,15 @@ export const ru: TranslationTree = {
 				failedToInitialize: "Не удалось инициализировать календарь",
 			},
 		},
+		basesViewSettings: {
+			kanban: {
+				projectColumns: "Показывать проекты по столбцам, а статусы по строкам",
+			},
+		},
 		kanban: {
+			defaultColumns: "По статусу",
+			projectColumns: "По проекту",
+			startTask: "Начать задачу",
 			title: "Канбан",
 			newTask: "Новая задача",
 			addCard: "+ Добавить карточку",

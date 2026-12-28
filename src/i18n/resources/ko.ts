@@ -302,7 +302,15 @@ export const ko: TranslationTree = {
 				failedToInitialize: "캘린더 초기화 실패",
 			},
 		},
+		basesViewSettings: {
+			kanban: {
+				projectColumns: "프로젝트를 열로, 상태를 행으로 표시",
+			},
+		},
 		kanban: {
+			defaultColumns: "상태별",
+			projectColumns: "프로젝트별",
+			startTask: "작업 시작",
 			title: "칸반",
 			newTask: "새 작업",
 			addCard: "+ 카드 추가",
