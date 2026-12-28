@@ -816,6 +816,7 @@ class RelationshipsDecorationsPlugin implements PluginValue {
 			this.currentWidget = null;
 		}
 		this.disconnectBottomContentObservers();
+		this.widgetContainer?.classList.remove("tn-has-relationships");
 		this.widgetContainer = null;
 	}
 
@@ -943,6 +944,7 @@ class RelationshipsDecorationsPlugin implements PluginValue {
 			// Store references
 			this.currentWidget = widget;
 			this.widgetContainer = targetContainer;
+			targetContainer.classList.add("tn-has-relationships");
 
 			// For "top" position, insert after properties/frontmatter (and after task card if present)
 			// For "bottom" position, insert after the last actual content element.

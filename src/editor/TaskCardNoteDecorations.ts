@@ -310,6 +310,7 @@ export class TaskCardNoteDecorationsPlugin implements PluginValue {
 		this.metadataPropertyObserver?.disconnect();
 		this.metadataPropertyObserver = null;
 		if (this.widgetContainer) {
+			this.widgetContainer.classList.remove("tn-has-task-card");
 			removeTaskMetadataPropertyEnhancements(this.widgetContainer);
 		}
 		if (this.currentWidget) {
@@ -567,6 +568,7 @@ export class TaskCardNoteDecorationsPlugin implements PluginValue {
 			this.widgetContainer = targetContainer;
 
 			insertAfterMetadataOrHeader(targetContainer, widget);
+			targetContainer.classList.add("tn-has-task-card");
 			this.observeMetadataProperties(targetContainer);
 
 			// Emit event for coordination with other widgets (e.g., relationships)

@@ -34,3 +34,7 @@ When a change has user-facing documentation, include a canonical tasknotes.dev l
 ```
 
 -->
+
+## Fixed
+
+- Fixed a large gap in the Markdown editor when in-document backlinks were enabled. Backlinks now appear below the note body and time entries.

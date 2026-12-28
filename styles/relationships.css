@@ -6,6 +6,14 @@
  * in live preview mode. Uses BEM methodology.
  */
 
+/* Obsidian pins backlinks and the editor's click target to a named grid row.
+   Reserve a track for each injected sibling so both stay below the note.
+   Unused auto tracks collapse when a widget is hidden or placed at the top. */
+.markdown-source-view.mod-cm6 .cm-sizer.has-backlinks.tn-has-task-card,
+.markdown-source-view.mod-cm6 .cm-sizer.has-backlinks.tn-has-relationships {
+    grid-template-rows: [title] auto [properties] auto auto [text] auto auto [backlinks] minmax(min-content, 1fr);
+}
+
 .tasknotes-relationships-widget {
     --tn-note-footer-surface: #fffdf9;
     --tn-note-footer-soft: #fbf3e9;
