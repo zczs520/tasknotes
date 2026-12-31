@@ -306,6 +306,17 @@ export const ru: TranslationTree = {
 		},
 		basesViewSettings: {
 			kanban: {
+				toolbar: "Панель инструментов",
+				searchBox: "Поле поиска",
+				filterBar: "Фильтр по времени",
+				layoutSwitch: "Переключатель столбцов",
+				searchLanes: "Поиск дорожек",
+				noLane: "Без группы",
+				noLanesFound: "Нет подходящих дорожек",
+				laneSelector: "Выбор дорожек",
+				fitColumns: "Подогнать ширину столбцов",
+				dimensions: "Размер доски",
+				visibleSwimLanes: "Видимые дорожки",
 				projectColumns: "Показывать проекты по столбцам, а статусы по строкам",
 			},
 		},
@@ -343,6 +354,7 @@ export const ru: TranslationTree = {
 			reorderSwimLane: "Перетащите, чтобы изменить порядок дорожки «{swimLane}»",
 			tagsLabel: "Теги",
 			timeFilter: {
+				selectEnd: "Выберите дату окончания",
 				ariaLabel: "Фильтр по полю «{field}»",
 				fieldButtonLabel: "Поле даты: {field}",
 				fields: {
@@ -3363,6 +3375,11 @@ export const ru: TranslationTree = {
 			dailyTooltip: "Ежедневная заметка",
 		},
 		taskCard: {
+			scheduledPicker: {
+				duration: "Один день",
+				dates: "Период",
+				selectStart: "Выберите дату начала",
+			},
 			labels: {
 				due: "Срок",
 				scheduled: "Запланировано",

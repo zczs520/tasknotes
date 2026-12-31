@@ -1045,7 +1045,10 @@
     "views.kanban.timeFilter.previousMonth": null,
     "views.kanban.timeFilter.nextMonth": null,
     "views.kanban.timeFilter.chooseDate": null,
-    "views.kanban.timeFilter.selectEnd": null,
+    "views.kanban.timeFilter.selectEnd": {
+      "source": "98b04caa390a415641f45542b50667187e074491",
+      "translation": "dc6822f10de008fe17c40e9a5bce0a3de1eacb5a"
+    },
     "views.pomodoro.title": {
       "source": "212e4618d030e7c987ed2d64d96f3e1dcebbf414",
       "translation": "212e4618d030e7c987ed2d64d96f3e1dcebbf414"
@@ -1556,7 +1559,50 @@
     "views.basesViewSettings.kanban.boardSideMargin": null,
     "views.basesViewSettings.kanban.swimLane": null,
     "views.basesViewSettings.kanban.swimLanePlaceholder": null,
-    "views.basesViewSettings.kanban.visibleSwimLanes": null,
+    "views.basesViewSettings.kanban.toolbar": {
+      "source": "212af41073666530ad8bf245becce259a0964242",
+      "translation": "78b91335f55efa524db82e7dec39c40ae1547947"
+    },
+    "views.basesViewSettings.kanban.searchBox": {
+      "source": "cd0b4cf2e3d4287e8b5e69c535eb5b2c0588af09",
+      "translation": "938415e09f5ef520db4401d9b7c4f055f87aa979"
+    },
+    "views.basesViewSettings.kanban.filterBar": {
+      "source": "47a943d48a159ec27305e612657a82c111fdfefd",
+      "translation": "55191aa7121378618f7163675095707a1b7ffd41"
+    },
+    "views.basesViewSettings.kanban.layoutSwitch": {
+      "source": "6f3ff9dfe02c9c5cee0cb653aeba40014ee1bc13",
+      "translation": "210bdb12ceb9e94e990816b69b180ddad3338dde"
+    },
+    "views.basesViewSettings.kanban.searchLanes": {
+      "source": "533c32da7639cfba57ac3ba5e333d9d7dc1a53da",
+      "translation": "4bd0039b2e9261a0a02481e347747fd9c2e4bb61"
+    },
+    "views.basesViewSettings.kanban.noLane": {
+      "source": "a7746fee0fd8fb6af36ee8a0a0801135b89d8d77",
+      "translation": "6870f38db128b1b1ba3c4b092da55c5346a2ce8c"
+    },
+    "views.basesViewSettings.kanban.noLanesFound": {
+      "source": "49982034dc1e6d2ee10feb0f9b9cbec3d1bd6cdb",
+      "translation": "e693bf032d9bc2f72315b9babfeea3437bb3ccf0"
+    },
+    "views.basesViewSettings.kanban.laneSelector": {
+      "source": "a3e3daab446f0521a4bbb4f20b4a2101e2e8e296",
+      "translation": "055a750adfdcef646a78eee5b2a8fc855b406c66"
+    },
+    "views.basesViewSettings.kanban.fitColumns": {
+      "source": "f8b623f6111ba9f7df4a2b64fa3e480e50adf2e1",
+      "translation": "57aae92934449aaba8d2bb64eeea984a27f1df28"
+    },
+    "views.basesViewSettings.kanban.dimensions": {
+      "source": "da385d6f067ceb3c15909ac1a8c0574f21a2ca33",
+      "translation": "fddd5791fda4f6da24f9674e12ff460834ecb5b4"
+    },
+    "views.basesViewSettings.kanban.visibleSwimLanes": {
+      "source": "0c0409aa6332957d2c64b79a0c44cecb793d093f",
+      "translation": "f4e5868c3eac9a650bcb8f898c5764a1a0eaf963"
+    },
     "views.basesViewSettings.kanban.columnWidth": null,
     "views.basesViewSettings.kanban.maxSwimlaneHeight": null,
     "views.basesViewSettings.kanban.hideEmptyColumns": null,
@@ -8485,6 +8531,18 @@
       "source": "044bfa90e00ea74d25f639ff66875ecb01a70ae4",
       "translation": "d05ab53d8e536f214aba8e5a401feada17a260fc"
     },
+    "ui.taskCard.scheduledPicker.duration": {
+      "source": "eb4107b86e2f46ef41486448350ed4819577fbf3",
+      "translation": "7486586c2a957b870c64cdfd880c1f62454aca39"
+    },
+    "ui.taskCard.scheduledPicker.dates": {
+      "source": "98b6a41f689d5850d2ee23a3dc1589df6549b0ed",
+      "translation": "fe359159c8adf74cf647d552c9edcde3355631d8"
+    },
+    "ui.taskCard.scheduledPicker.selectStart": {
+      "source": "d37e453a755bc3774812d8e16d94f67ebfa1be3d",
+      "translation": "75b3730c11b52d67797a5281dba11b0814133591"
+    },
     "ui.taskCard.scheduledPicker.thisFriday": null,
     "ui.taskCard.scheduledPicker.thisSunday": null,
     "ui.taskCard.scheduledPicker.fridayPassed": null,
@@ -10381,7 +10439,10 @@
     "views.kanban.timeFilter.previousMonth": null,
     "views.kanban.timeFilter.nextMonth": null,
     "views.kanban.timeFilter.chooseDate": null,
-    "views.kanban.timeFilter.selectEnd": null,
+    "views.kanban.timeFilter.selectEnd": {
+      "source": "98b04caa390a415641f45542b50667187e074491",
+      "translation": "31a7bd92e930d08a7e10eee8ad9f627157ff36cb"
+    },
     "views.pomodoro.title": {
       "source": "212e4618d030e7c987ed2d64d96f3e1dcebbf414",
       "translation": "212e4618d030e7c987ed2d64d96f3e1dcebbf414"
@@ -10892,7 +10953,50 @@
     "views.basesViewSettings.kanban.boardSideMargin": null,
     "views.basesViewSettings.kanban.swimLane": null,
     "views.basesViewSettings.kanban.swimLanePlaceholder": null,
-    "views.basesViewSettings.kanban.visibleSwimLanes": null,
+    "views.basesViewSettings.kanban.toolbar": {
+      "source": "212af41073666530ad8bf245becce259a0964242",
+      "translation": "24f318008644a73dea08e8567047c037dec568e7"
+    },
+    "views.basesViewSettings.kanban.searchBox": {
+      "source": "cd0b4cf2e3d4287e8b5e69c535eb5b2c0588af09",
+      "translation": "a4a04e32cc020b8eec30add977496bcf82ce13f7"
+    },
+    "views.basesViewSettings.kanban.filterBar": {
+      "source": "47a943d48a159ec27305e612657a82c111fdfefd",
+      "translation": "a81f29c9c08aaef0a2f323daa0fcc9e719d6107d"
+    },
+    "views.basesViewSettings.kanban.layoutSwitch": {
+      "source": "6f3ff9dfe02c9c5cee0cb653aeba40014ee1bc13",
+      "translation": "7745ae3f0a1569bfc291de3f6d70d41d59f3f356"
+    },
+    "views.basesViewSettings.kanban.searchLanes": {
+      "source": "533c32da7639cfba57ac3ba5e333d9d7dc1a53da",
+      "translation": "30a402eb21a84f2a6752a8c5a1863de059176b35"
+    },
+    "views.basesViewSettings.kanban.noLane": {
+      "source": "a7746fee0fd8fb6af36ee8a0a0801135b89d8d77",
+      "translation": "3fed98fb313aaf3c5b5d12b42ea252ddf4cf1fdf"
+    },
+    "views.basesViewSettings.kanban.noLanesFound": {
+      "source": "49982034dc1e6d2ee10feb0f9b9cbec3d1bd6cdb",
+      "translation": "36a290a14e6729abcfd275bf55f886929be7e35a"
+    },
+    "views.basesViewSettings.kanban.laneSelector": {
+      "source": "a3e3daab446f0521a4bbb4f20b4a2101e2e8e296",
+      "translation": "81a46c175e2f398874b4520b3cb41750f5022c82"
+    },
+    "views.basesViewSettings.kanban.fitColumns": {
+      "source": "f8b623f6111ba9f7df4a2b64fa3e480e50adf2e1",
+      "translation": "104ebc8b27a72fa0444444f5d93e4e26fc937f2b"
+    },
+    "views.basesViewSettings.kanban.dimensions": {
+      "source": "da385d6f067ceb3c15909ac1a8c0574f21a2ca33",
+      "translation": "025dd5b11e5e55567827ecb5d46b6047e7bbe469"
+    },
+    "views.basesViewSettings.kanban.visibleSwimLanes": {
+      "source": "0c0409aa6332957d2c64b79a0c44cecb793d093f",
+      "translation": "139e0037505f9b4024b7de46a2b37d7795593b8b"
+    },
     "views.basesViewSettings.kanban.columnWidth": null,
     "views.basesViewSettings.kanban.maxSwimlaneHeight": null,
     "views.basesViewSettings.kanban.hideEmptyColumns": null,
@@ -17821,6 +17925,18 @@
       "source": "044bfa90e00ea74d25f639ff66875ecb01a70ae4",
       "translation": "bcf115c8759d4fc0d43a39d0aa56593a8ec5c5d6"
     },
+    "ui.taskCard.scheduledPicker.duration": {
+      "source": "eb4107b86e2f46ef41486448350ed4819577fbf3",
+      "translation": "630a18cda588a781854042d9ef98de947d0b5568"
+    },
+    "ui.taskCard.scheduledPicker.dates": {
+      "source": "98b6a41f689d5850d2ee23a3dc1589df6549b0ed",
+      "translation": "f9956d51bd68e8cad017bb964f21dcec5d6a89d2"
+    },
+    "ui.taskCard.scheduledPicker.selectStart": {
+      "source": "d37e453a755bc3774812d8e16d94f67ebfa1be3d",
+      "translation": "0e2cebc55c0417c3859ee26ccd53d67c60c43489"
+    },
     "ui.taskCard.scheduledPicker.thisFriday": null,
     "ui.taskCard.scheduledPicker.thisSunday": null,
     "ui.taskCard.scheduledPicker.fridayPassed": null,
@@ -19717,7 +19833,10 @@
     "views.kanban.timeFilter.previousMonth": null,
     "views.kanban.timeFilter.nextMonth": null,
     "views.kanban.timeFilter.chooseDate": null,
-    "views.kanban.timeFilter.selectEnd": null,
+    "views.kanban.timeFilter.selectEnd": {
+      "source": "98b04caa390a415641f45542b50667187e074491",
+      "translation": "026eb19d9e632036a096a44bb405d3dfa313343e"
+    },
     "views.pomodoro.title": {
       "source": "212e4618d030e7c987ed2d64d96f3e1dcebbf414",
       "translation": "adb4e9cf1b9054fef72665c51628bd22778b12e4"
@@ -20228,7 +20347,50 @@
     "views.basesViewSettings.kanban.boardSideMargin": null,
     "views.basesViewSettings.kanban.swimLane": null,
     "views.basesViewSettings.kanban.swimLanePlaceholder": null,
-    "views.basesViewSettings.kanban.visibleSwimLanes": null,
+    "views.basesViewSettings.kanban.toolbar": {
+      "source": "212af41073666530ad8bf245becce259a0964242",
+      "translation": "0823a1aca2526088f5be992049acbea749c1031b"
+    },
+    "views.basesViewSettings.kanban.searchBox": {
+      "source": "cd0b4cf2e3d4287e8b5e69c535eb5b2c0588af09",
+      "translation": "caf06511b4db3b9556495276e713108bc0158806"
+    },
+    "views.basesViewSettings.kanban.filterBar": {
+      "source": "47a943d48a159ec27305e612657a82c111fdfefd",
+      "translation": "6ad4de0f8606953bf1a7e1875d4e3b1f9f91aad1"
+    },
+    "views.basesViewSettings.kanban.layoutSwitch": {
+      "source": "6f3ff9dfe02c9c5cee0cb653aeba40014ee1bc13",
+      "translation": "d9dc48fad572c5ee7b610486bece6f63e89c667b"
+    },
+    "views.basesViewSettings.kanban.searchLanes": {
+      "source": "533c32da7639cfba57ac3ba5e333d9d7dc1a53da",
+      "translation": "f5e59765e06a3b76db9d02930061a7c776282b90"
+    },
+    "views.basesViewSettings.kanban.noLane": {
+      "source": "a7746fee0fd8fb6af36ee8a0a0801135b89d8d77",
+      "translation": "317b40fb8fb55c5e337957f8cd0537cbe9b59012"
+    },
+    "views.basesViewSettings.kanban.noLanesFound": {
+      "source": "49982034dc1e6d2ee10feb0f9b9cbec3d1bd6cdb",
+      "translation": "8e05c57560e8ce1efa9f0bf1871b548a5a455e04"
+    },
+    "views.basesViewSettings.kanban.laneSelector": {
+      "source": "a3e3daab446f0521a4bbb4f20b4a2101e2e8e296",
+      "translation": "6455544481b1fb6144b217f137385f2c8679133b"
+    },
+    "views.basesViewSettings.kanban.fitColumns": {
+      "source": "f8b623f6111ba9f7df4a2b64fa3e480e50adf2e1",
+      "translation": "c2797cd5f15e22c8c1ec2490e4aefe99c2488702"
+    },
+    "views.basesViewSettings.kanban.dimensions": {
+      "source": "da385d6f067ceb3c15909ac1a8c0574f21a2ca33",
+      "translation": "9f0cfc4744825ed32b45e6d8dca7e44d3a3ac69b"
+    },
+    "views.basesViewSettings.kanban.visibleSwimLanes": {
+      "source": "0c0409aa6332957d2c64b79a0c44cecb793d093f",
+      "translation": "7b37f0d9ca2dd4650abaab8183804063c14a4296"
+    },
     "views.basesViewSettings.kanban.columnWidth": null,
     "views.basesViewSettings.kanban.maxSwimlaneHeight": null,
     "views.basesViewSettings.kanban.hideEmptyColumns": null,
@@ -27157,6 +27319,18 @@
       "source": "044bfa90e00ea74d25f639ff66875ecb01a70ae4",
       "translation": "89c4dcc88aea6d1ae009c09a60be59da6991014b"
     },
+    "ui.taskCard.scheduledPicker.duration": {
+      "source": "eb4107b86e2f46ef41486448350ed4819577fbf3",
+      "translation": "017f84294c2698c1a14e1fb052bfd14accfc0780"
+    },
+    "ui.taskCard.scheduledPicker.dates": {
+      "source": "98b6a41f689d5850d2ee23a3dc1589df6549b0ed",
+      "translation": "de2110b7a07a03e1bea42055310dcf3eafd0d396"
+    },
+    "ui.taskCard.scheduledPicker.selectStart": {
+      "source": "d37e453a755bc3774812d8e16d94f67ebfa1be3d",
+      "translation": "5d986355b37205ef1b292803aebb8fd3e698278b"
+    },
     "ui.taskCard.scheduledPicker.thisFriday": null,
     "ui.taskCard.scheduledPicker.thisSunday": null,
     "ui.taskCard.scheduledPicker.fridayPassed": null,
@@ -29053,7 +29227,10 @@
     "views.kanban.timeFilter.previousMonth": null,
     "views.kanban.timeFilter.nextMonth": null,
     "views.kanban.timeFilter.chooseDate": null,
-    "views.kanban.timeFilter.selectEnd": null,
+    "views.kanban.timeFilter.selectEnd": {
+      "source": "98b04caa390a415641f45542b50667187e074491",
+      "translation": "9d865d9dae0d5974e16e99e8bf02e9ec3e9cb708"
+    },
     "views.pomodoro.title": {
       "source": "212e4618d030e7c987ed2d64d96f3e1dcebbf414",
       "translation": "59b6bea2859f4f7bd00dba544b3d025b15fd1329"
@@ -29564,7 +29741,50 @@
     "views.basesViewSettings.kanban.boardSideMargin": null,
     "views.basesViewSettings.kanban.swimLane": null,
     "views.basesViewSettings.kanban.swimLanePlaceholder": null,
-    "views.basesViewSettings.kanban.visibleSwimLanes": null,
+    "views.basesViewSettings.kanban.toolbar": {
+      "source": "212af41073666530ad8bf245becce259a0964242",
+      "translation": "bedcd77134c73963562fe94e202c9828d6fbd738"
+    },
+    "views.basesViewSettings.kanban.searchBox": {
+      "source": "cd0b4cf2e3d4287e8b5e69c535eb5b2c0588af09",
+      "translation": "6859b63b5f5f8fcfe496e1ba9a4ca7ed8a462bd0"
+    },
+    "views.basesViewSettings.kanban.filterBar": {
+      "source": "47a943d48a159ec27305e612657a82c111fdfefd",
+      "translation": "8c21bdbbae1d08b494aac79d65f6ec8f9569ef36"
+    },
+    "views.basesViewSettings.kanban.layoutSwitch": {
+      "source": "6f3ff9dfe02c9c5cee0cb653aeba40014ee1bc13",
+      "translation": "948cb79a2c2a569057adba082bfd555027e0ddc8"
+    },
+    "views.basesViewSettings.kanban.searchLanes": {
+      "source": "533c32da7639cfba57ac3ba5e333d9d7dc1a53da",
+      "translation": "0ef1ebb209b45a12d8a1df4dc97f512da9b8bc0d"
+    },
+    "views.basesViewSettings.kanban.noLane": {
+      "source": "a7746fee0fd8fb6af36ee8a0a0801135b89d8d77",
+      "translation": "f4d781035f302273ac1d409d7ef124ad9c8e3f0a"
+    },
+    "views.basesViewSettings.kanban.noLanesFound": {
+      "source": "49982034dc1e6d2ee10feb0f9b9cbec3d1bd6cdb",
+      "translation": "572abead52eb875f457aa865fb383758f66e0ae0"
+    },
+    "views.basesViewSettings.kanban.laneSelector": {
+      "source": "a3e3daab446f0521a4bbb4f20b4a2101e2e8e296",
+      "translation": "34ec8dc4b8202d76ad40a4c6edafdc08a256e532"
+    },
+    "views.basesViewSettings.kanban.fitColumns": {
+      "source": "f8b623f6111ba9f7df4a2b64fa3e480e50adf2e1",
+      "translation": "709f245242d8f1a33310560894af3c45d831af1e"
+    },
+    "views.basesViewSettings.kanban.dimensions": {
+      "source": "da385d6f067ceb3c15909ac1a8c0574f21a2ca33",
+      "translation": "cbc3c33da2abbe2c277716abb6491c709703fc6b"
+    },
+    "views.basesViewSettings.kanban.visibleSwimLanes": {
+      "source": "0c0409aa6332957d2c64b79a0c44cecb793d093f",
+      "translation": "c16f1c0803ada9361fdd303e82a971b6b179dcd0"
+    },
     "views.basesViewSettings.kanban.columnWidth": null,
     "views.basesViewSettings.kanban.maxSwimlaneHeight": null,
     "views.basesViewSettings.kanban.hideEmptyColumns": null,
@@ -36493,6 +36713,18 @@
       "source": "044bfa90e00ea74d25f639ff66875ecb01a70ae4",
       "translation": "e684246903cccb66c63065b5ce11d36d61d41ef3"
     },
+    "ui.taskCard.scheduledPicker.duration": {
+      "source": "eb4107b86e2f46ef41486448350ed4819577fbf3",
+      "translation": "3ddf829829a89baca11cc86e7cab46153059ae66"
+    },
+    "ui.taskCard.scheduledPicker.dates": {
+      "source": "98b6a41f689d5850d2ee23a3dc1589df6549b0ed",
+      "translation": "c4fde16f7ad6e2036e12988159b25f1e311e6466"
+    },
+    "ui.taskCard.scheduledPicker.selectStart": {
+      "source": "d37e453a755bc3774812d8e16d94f67ebfa1be3d",
+      "translation": "2690e78b926171e6cda47fe27167713986bbaa01"
+    },
     "ui.taskCard.scheduledPicker.thisFriday": null,
     "ui.taskCard.scheduledPicker.thisSunday": null,
     "ui.taskCard.scheduledPicker.fridayPassed": null,
@@ -38389,7 +38621,10 @@
     "views.kanban.timeFilter.previousMonth": null,
     "views.kanban.timeFilter.nextMonth": null,
     "views.kanban.timeFilter.chooseDate": null,
-    "views.kanban.timeFilter.selectEnd": null,
+    "views.kanban.timeFilter.selectEnd": {
+      "source": "98b04caa390a415641f45542b50667187e074491",
+      "translation": "b980f565faa884a3a9d413e63d19523708568412"
+    },
     "views.pomodoro.title": {
       "source": "212e4618d030e7c987ed2d64d96f3e1dcebbf414",
       "translation": "d80a2c949f060e0fe46e85f454849dcb1fc87eaa"
@@ -38900,7 +39135,50 @@
     "views.basesViewSettings.kanban.boardSideMargin": null,
     "views.basesViewSettings.kanban.swimLane": null,
     "views.basesViewSettings.kanban.swimLanePlaceholder": null,
-    "views.basesViewSettings.kanban.visibleSwimLanes": null,
+    "views.basesViewSettings.kanban.toolbar": {
+      "source": "212af41073666530ad8bf245becce259a0964242",
+      "translation": "587204eefd58af44620e043619ac15e81b0642af"
+    },
+    "views.basesViewSettings.kanban.searchBox": {
+      "source": "cd0b4cf2e3d4287e8b5e69c535eb5b2c0588af09",
+      "translation": "daab006ceff45b3e08be60a22dbe8a31eaf5f4ab"
+    },
+    "views.basesViewSettings.kanban.filterBar": {
+      "source": "47a943d48a159ec27305e612657a82c111fdfefd",
+      "translation": "4725d82404a1a821342af95047bdd9a54579a999"
+    },
+    "views.basesViewSettings.kanban.layoutSwitch": {
+      "source": "6f3ff9dfe02c9c5cee0cb653aeba40014ee1bc13",
+      "translation": "87351dec14b65b0c06f5ce086716f92e65641c1f"
+    },
+    "views.basesViewSettings.kanban.searchLanes": {
+      "source": "533c32da7639cfba57ac3ba5e333d9d7dc1a53da",
+      "translation": "2e0ce6317e1c3ffea346b073ca65d742df3be622"
+    },
+    "views.basesViewSettings.kanban.noLane": {
+      "source": "a7746fee0fd8fb6af36ee8a0a0801135b89d8d77",
+      "translation": "e481e45c40c79a4df95b92d5578ef38ea717e4c0"
+    },
+    "views.basesViewSettings.kanban.noLanesFound": {
+      "source": "49982034dc1e6d2ee10feb0f9b9cbec3d1bd6cdb",
+      "translation": "99b6bc4ffb8c5a4236af0135335b45038eee2748"
+    },
+    "views.basesViewSettings.kanban.laneSelector": {
+      "source": "a3e3daab446f0521a4bbb4f20b4a2101e2e8e296",
+      "translation": "91f33d8b01bcf98c1b7843a140c3737c1dcfbea2"
+    },
+    "views.basesViewSettings.kanban.fitColumns": {
+      "source": "f8b623f6111ba9f7df4a2b64fa3e480e50adf2e1",
+      "translation": "e6ccbaf020754faa803a8b9e8500ad6785c8daad"
+    },
+    "views.basesViewSettings.kanban.dimensions": {
+      "source": "da385d6f067ceb3c15909ac1a8c0574f21a2ca33",
+      "translation": "e20eabb048d8e14d5654598f4c984d371cff2bdf"
+    },
+    "views.basesViewSettings.kanban.visibleSwimLanes": {
+      "source": "0c0409aa6332957d2c64b79a0c44cecb793d093f",
+      "translation": "afa0812bdffabddf324fc5cb4afda619c0d28dfc"
+    },
     "views.basesViewSettings.kanban.columnWidth": null,
     "views.basesViewSettings.kanban.maxSwimlaneHeight": null,
     "views.basesViewSettings.kanban.hideEmptyColumns": null,
@@ -45829,6 +46107,18 @@
       "source": "044bfa90e00ea74d25f639ff66875ecb01a70ae4",
       "translation": "1ba60324883dac5f9d78a60b1c483b2a095f396e"
     },
+    "ui.taskCard.scheduledPicker.duration": {
+      "source": "eb4107b86e2f46ef41486448350ed4819577fbf3",
+      "translation": "c3537d9aee0d6f5b1f60c77047ad9968f1ed3c82"
+    },
+    "ui.taskCard.scheduledPicker.dates": {
+      "source": "98b6a41f689d5850d2ee23a3dc1589df6549b0ed",
+      "translation": "2622331e51c12b2ee3692514947f95a0d1a80383"
+    },
+    "ui.taskCard.scheduledPicker.selectStart": {
+      "source": "d37e453a755bc3774812d8e16d94f67ebfa1be3d",
+      "translation": "0778332f7ba718cebf331770ce718f86887f74a7"
+    },
     "ui.taskCard.scheduledPicker.thisFriday": null,
     "ui.taskCard.scheduledPicker.thisSunday": null,
     "ui.taskCard.scheduledPicker.fridayPassed": null,
@@ -47725,7 +48015,10 @@
     "views.kanban.timeFilter.previousMonth": null,
     "views.kanban.timeFilter.nextMonth": null,
     "views.kanban.timeFilter.chooseDate": null,
-    "views.kanban.timeFilter.selectEnd": null,
+    "views.kanban.timeFilter.selectEnd": {
+      "source": "98b04caa390a415641f45542b50667187e074491",
+      "translation": "22f274cea76ac7e70dd7e2b4e332c7ab68529593"
+    },
     "views.pomodoro.title": {
       "source": "212e4618d030e7c987ed2d64d96f3e1dcebbf414",
       "translation": "212e4618d030e7c987ed2d64d96f3e1dcebbf414"
@@ -48236,7 +48529,50 @@
     "views.basesViewSettings.kanban.boardSideMargin": null,
     "views.basesViewSettings.kanban.swimLane": null,
     "views.basesViewSettings.kanban.swimLanePlaceholder": null,
-    "views.basesViewSettings.kanban.visibleSwimLanes": null,
+    "views.basesViewSettings.kanban.toolbar": {
+      "source": "212af41073666530ad8bf245becce259a0964242",
+      "translation": "90786d00dffebb68aba20a29ea378ee7db242eaf"
+    },
+    "views.basesViewSettings.kanban.searchBox": {
+      "source": "cd0b4cf2e3d4287e8b5e69c535eb5b2c0588af09",
+      "translation": "f5affb7d600aace86331b71e0c65bf2a7d5a0867"
+    },
+    "views.basesViewSettings.kanban.filterBar": {
+      "source": "47a943d48a159ec27305e612657a82c111fdfefd",
+      "translation": "5b54b06ec2578262bde5f8696cccae16a921c2ac"
+    },
+    "views.basesViewSettings.kanban.layoutSwitch": {
+      "source": "6f3ff9dfe02c9c5cee0cb653aeba40014ee1bc13",
+      "translation": "03c7af210e775ca68a1f19e57b37e2aafba8fb0d"
+    },
+    "views.basesViewSettings.kanban.searchLanes": {
+      "source": "533c32da7639cfba57ac3ba5e333d9d7dc1a53da",
+      "translation": "1f67d06e4549952f6620093d707bcc5df83c520d"
+    },
+    "views.basesViewSettings.kanban.noLane": {
+      "source": "a7746fee0fd8fb6af36ee8a0a0801135b89d8d77",
+      "translation": "576edc5f8f0c9e701f06b3c81540ae835218df8c"
+    },
+    "views.basesViewSettings.kanban.noLanesFound": {
+      "source": "49982034dc1e6d2ee10feb0f9b9cbec3d1bd6cdb",
+      "translation": "0642a546156922d58d4c14f197dc98a9db5068c0"
+    },
+    "views.basesViewSettings.kanban.laneSelector": {
+      "source": "a3e3daab446f0521a4bbb4f20b4a2101e2e8e296",
+      "translation": "cd42c2920184d80e8c7d504627265f28f2ffa00e"
+    },
+    "views.basesViewSettings.kanban.fitColumns": {
+      "source": "f8b623f6111ba9f7df4a2b64fa3e480e50adf2e1",
+      "translation": "fa29ba5bb355b1578ce9b0a2ebec31fb3bbb1fec"
+    },
+    "views.basesViewSettings.kanban.dimensions": {
+      "source": "da385d6f067ceb3c15909ac1a8c0574f21a2ca33",
+      "translation": "acedeb27aa3debb02c556cc9340884d7acdbdb67"
+    },
+    "views.basesViewSettings.kanban.visibleSwimLanes": {
+      "source": "0c0409aa6332957d2c64b79a0c44cecb793d093f",
+      "translation": "47fba3386b837982972ecac83af7afe930e44f39"
+    },
     "views.basesViewSettings.kanban.columnWidth": null,
     "views.basesViewSettings.kanban.maxSwimlaneHeight": null,
     "views.basesViewSettings.kanban.hideEmptyColumns": null,
@@ -55165,6 +55501,18 @@
       "source": "044bfa90e00ea74d25f639ff66875ecb01a70ae4",
       "translation": "42784e11452fcd0ad7643aeaa90cf5ddef47ef4c"
     },
+    "ui.taskCard.scheduledPicker.duration": {
+      "source": "eb4107b86e2f46ef41486448350ed4819577fbf3",
+      "translation": "f3c7e8ecc34ea9cdd6033d60f4075d894c1d9576"
+    },
+    "ui.taskCard.scheduledPicker.dates": {
+      "source": "98b6a41f689d5850d2ee23a3dc1589df6549b0ed",
+      "translation": "f9956d51bd68e8cad017bb964f21dcec5d6a89d2"
+    },
+    "ui.taskCard.scheduledPicker.selectStart": {
+      "source": "d37e453a755bc3774812d8e16d94f67ebfa1be3d",
+      "translation": "23626ff113fa3676e70d6e2ff74511e4497b1fce"
+    },
     "ui.taskCard.scheduledPicker.thisFriday": null,
     "ui.taskCard.scheduledPicker.thisSunday": null,
     "ui.taskCard.scheduledPicker.fridayPassed": null,
@@ -57061,7 +57409,10 @@
     "views.kanban.timeFilter.previousMonth": null,
     "views.kanban.timeFilter.nextMonth": null,
     "views.kanban.timeFilter.chooseDate": null,
-    "views.kanban.timeFilter.selectEnd": null,
+    "views.kanban.timeFilter.selectEnd": {
+      "source": "98b04caa390a415641f45542b50667187e074491",
+      "translation": "7d3d19123e0c3aaffe6ba0aafcb0f19852c5a6cb"
+    },
     "views.pomodoro.title": {
       "source": "212e4618d030e7c987ed2d64d96f3e1dcebbf414",
       "translation": "00536aca4a23643885ecfe4ffaabea84d92e0d1b"
@@ -57572,7 +57923,50 @@
     "views.basesViewSettings.kanban.boardSideMargin": null,
     "views.basesViewSettings.kanban.swimLane": null,
     "views.basesViewSettings.kanban.swimLanePlaceholder": null,
-    "views.basesViewSettings.kanban.visibleSwimLanes": null,
+    "views.basesViewSettings.kanban.toolbar": {
+      "source": "212af41073666530ad8bf245becce259a0964242",
+      "translation": "2bd7a846320e21361891499012cba8ffb985e3e0"
+    },
+    "views.basesViewSettings.kanban.searchBox": {
+      "source": "cd0b4cf2e3d4287e8b5e69c535eb5b2c0588af09",
+      "translation": "57873eb967cb2b3c90ea39b310f1993fec538c56"
+    },
+    "views.basesViewSettings.kanban.filterBar": {
+      "source": "47a943d48a159ec27305e612657a82c111fdfefd",
+      "translation": "892967a041d5dad146081d2d09f37a123ca4b3a8"
+    },
+    "views.basesViewSettings.kanban.layoutSwitch": {
+      "source": "6f3ff9dfe02c9c5cee0cb653aeba40014ee1bc13",
+      "translation": "fb5eca1e52889f0f35404092137832ed11ca15a6"
+    },
+    "views.basesViewSettings.kanban.searchLanes": {
+      "source": "533c32da7639cfba57ac3ba5e333d9d7dc1a53da",
+      "translation": "52f321372a0e24895afd2ee6405e715963aae922"
+    },
+    "views.basesViewSettings.kanban.noLane": {
+      "source": "a7746fee0fd8fb6af36ee8a0a0801135b89d8d77",
+      "translation": "94921ebedb12dd5749b992adf7d34f35b6d237fb"
+    },
+    "views.basesViewSettings.kanban.noLanesFound": {
+      "source": "49982034dc1e6d2ee10feb0f9b9cbec3d1bd6cdb",
+      "translation": "3cbf877d7c06e7e2d68cb73ec38936a01e2b7335"
+    },
+    "views.basesViewSettings.kanban.laneSelector": {
+      "source": "a3e3daab446f0521a4bbb4f20b4a2101e2e8e296",
+      "translation": "f42d629e6c878bc09b8cb9a9fa614a9c3f301778"
+    },
+    "views.basesViewSettings.kanban.fitColumns": {
+      "source": "f8b623f6111ba9f7df4a2b64fa3e480e50adf2e1",
+      "translation": "97e445b723423aa23d501f02443942896e6ad25b"
+    },
+    "views.basesViewSettings.kanban.dimensions": {
+      "source": "da385d6f067ceb3c15909ac1a8c0574f21a2ca33",
+      "translation": "4f2eed5cd2c7c2ab98d7f46b398d0ad9ef39ca6e"
+    },
+    "views.basesViewSettings.kanban.visibleSwimLanes": {
+      "source": "0c0409aa6332957d2c64b79a0c44cecb793d093f",
+      "translation": "e591f735fa32608e21a3df7757e62c7c627918fd"
+    },
     "views.basesViewSettings.kanban.columnWidth": null,
     "views.basesViewSettings.kanban.maxSwimlaneHeight": null,
     "views.basesViewSettings.kanban.hideEmptyColumns": null,
@@ -64501,6 +64895,18 @@
       "source": "044bfa90e00ea74d25f639ff66875ecb01a70ae4",
       "translation": "73922b9c23c5704769c2c08dfe2f1a94c2d05eca"
     },
+    "ui.taskCard.scheduledPicker.duration": {
+      "source": "eb4107b86e2f46ef41486448350ed4819577fbf3",
+      "translation": "175110373314415f57a19addd9513ee719b652e0"
+    },
+    "ui.taskCard.scheduledPicker.dates": {
+      "source": "98b6a41f689d5850d2ee23a3dc1589df6549b0ed",
+      "translation": "b2822e2bb3042a6230cf9b1ca239afbc4d324798"
+    },
+    "ui.taskCard.scheduledPicker.selectStart": {
+      "source": "d37e453a755bc3774812d8e16d94f67ebfa1be3d",
+      "translation": "6bf7a8e8cf0a25815feece526f50ee59f0976d43"
+    },
     "ui.taskCard.scheduledPicker.thisFriday": null,
     "ui.taskCard.scheduledPicker.thisSunday": null,
     "ui.taskCard.scheduledPicker.fridayPassed": null,
@@ -67219,6 +67625,46 @@
     "views.basesViewSettings.kanban.swimLanePlaceholder": {
       "source": "527f1894c6c5e867db908d1c7e39354397939c20",
       "translation": "fe5547ffd7c61dfe1da4a2613c2e2bb78dd2ec17"
+    },
+    "views.basesViewSettings.kanban.toolbar": {
+      "source": "212af41073666530ad8bf245becce259a0964242",
+      "translation": "72948e9ef20ce004b6eeec9d03a83a7720d65655"
+    },
+    "views.basesViewSettings.kanban.searchBox": {
+      "source": "cd0b4cf2e3d4287e8b5e69c535eb5b2c0588af09",
+      "translation": "44d7587dd21c39d7b44571f9aa0a40e55d6dea03"
+    },
+    "views.basesViewSettings.kanban.filterBar": {
+      "source": "47a943d48a159ec27305e612657a82c111fdfefd",
+      "translation": "17c7c15c410392ef254cd42ea1dcee02fec1d230"
+    },
+    "views.basesViewSettings.kanban.layoutSwitch": {
+      "source": "6f3ff9dfe02c9c5cee0cb653aeba40014ee1bc13",
+      "translation": "e4b31ab385871a17bd87334b20e2a1d308118e27"
+    },
+    "views.basesViewSettings.kanban.searchLanes": {
+      "source": "533c32da7639cfba57ac3ba5e333d9d7dc1a53da",
+      "translation": "d368e6a6078c1f64651c1560be059e84d7586d0e"
+    },
+    "views.basesViewSettings.kanban.noLane": {
+      "source": "a7746fee0fd8fb6af36ee8a0a0801135b89d8d77",
+      "translation": "8de957a7b7a2f9ebb65f7e821a3f5dde7ca97256"
+    },
+    "views.basesViewSettings.kanban.noLanesFound": {
+      "source": "49982034dc1e6d2ee10feb0f9b9cbec3d1bd6cdb",
+      "translation": "8a8389d2943251f8e5dc9c51d6b328e6fbef69ad"
+    },
+    "views.basesViewSettings.kanban.laneSelector": {
+      "source": "a3e3daab446f0521a4bbb4f20b4a2101e2e8e296",
+      "translation": "8fab8df1d9e82ff776ea704372e9f3a9a06a0a62"
+    },
+    "views.basesViewSettings.kanban.fitColumns": {
+      "source": "f8b623f6111ba9f7df4a2b64fa3e480e50adf2e1",
+      "translation": "a7302582f98bc88215b2a58160b34d79bc1fbc15"
+    },
+    "views.basesViewSettings.kanban.dimensions": {
+      "source": "da385d6f067ceb3c15909ac1a8c0574f21a2ca33",
+      "translation": "874960c364d920dc1c34a38fb1bceeb71087a5a4"
     },
     "views.basesViewSettings.kanban.visibleSwimLanes": {
       "source": "0c0409aa6332957d2c64b79a0c44cecb793d093f",
@@ -74667,6 +75113,18 @@
     "ui.taskCard.editTimeEntriesTooltip": {
       "source": "044bfa90e00ea74d25f639ff66875ecb01a70ae4",
       "translation": "3ba2812a2bff52337efd39310106a3c8d0a469f5"
+    },
+    "ui.taskCard.scheduledPicker.duration": {
+      "source": "eb4107b86e2f46ef41486448350ed4819577fbf3",
+      "translation": "b13c3fad6c2b31c2241f9442d0ff8302b89c521e"
+    },
+    "ui.taskCard.scheduledPicker.dates": {
+      "source": "98b6a41f689d5850d2ee23a3dc1589df6549b0ed",
+      "translation": "fddfaa43394486fd41ddd243e6ca1385fed7421b"
+    },
+    "ui.taskCard.scheduledPicker.selectStart": {
+      "source": "d37e453a755bc3774812d8e16d94f67ebfa1be3d",
+      "translation": "1bb725d56b18e835e00711848b5198ba3e5f9aa8"
     },
     "ui.taskCard.scheduledPicker.thisFriday": {
       "source": "6373d567e94e176aa9ae1fdef771b03dff474a5d",

@@ -8,6 +8,7 @@ export interface KanbanTimeFilterLabels {
 	yesterday: string;
 	thisWeek: string;
 	lastWeek: string;
+	thisMonth: string;
 	all: string;
 	custom: string;
 }
@@ -26,6 +27,7 @@ const FILTER_PRESETS: KanbanTimeFilterPreset[] = [
 	"yesterday",
 	"this-week",
 	"last-week",
+	"this-month",
 	"all",
 	"custom",
 ];
@@ -35,6 +37,7 @@ function getPresetLabel(preset: KanbanTimeFilterPreset, labels: KanbanTimeFilter
 	if (preset === "yesterday") return labels.yesterday;
 	if (preset === "this-week") return labels.thisWeek;
 	if (preset === "last-week") return labels.lastWeek;
+	if (preset === "this-month") return labels.thisMonth;
 	if (preset === "all") return labels.all;
 	return labels.custom;
 }

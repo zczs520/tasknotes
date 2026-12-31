@@ -72,7 +72,7 @@ describe("Bases registration localization", () => {
 		const options = registration?.options?.(config) ?? [];
 		const byKey = new Map(
 			options
-				.filter((option) => option.type !== "group")
+				.flatMap((option) => option.type === "group" ? option.items : [option])
 				.map((option) => [option.key, option])
 		);
 
@@ -83,7 +83,10 @@ describe("Bases registration localization", () => {
 		expect(byKey.get("columnWidth")?.displayName).toBe("列宽");
 		expect(byKey.get("hideEmptyColumns")?.displayName).toBe("隐藏空列");
 		expect(byKey.get("cardLayout")?.displayName).toBe("卡片布局");
-		expect(byKey.get("enableSearch")?.displayName).toBe("启用搜索框和时间筛选");
+		expect(byKey.get("enableSearch")?.displayName).toBe("搜索框");
+		expect(byKey.get("showTimeFilter")?.displayName).toBe("时间筛选");
+		expect(byKey.get("showLayoutSwitch")?.displayName).toBe("分列切换");
+		expect(byKey.get("showLaneSelector")?.displayName).toBe("泳道多选");
 		expect(byKey.get("cardLayout")?.options).toEqual({
 			default: "默认",
 			compact: "紧凑",

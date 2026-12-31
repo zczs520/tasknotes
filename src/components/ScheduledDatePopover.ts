@@ -1,9 +1,7 @@
-import { Notice } from "obsidian";
 import {
 	addCalendarDays,
 	CalendarMonthGrid,
 	formatCalendarDate,
-	getUpcomingWeekday,
 	parseCalendarDate,
 	type CalendarMonthGridLabels,
 } from "./CalendarMonthGrid";
@@ -11,19 +9,23 @@ import {
 export interface ScheduledDatePopoverLabels extends CalendarMonthGridLabels {
 	today: string;
 	tomorrow: string;
-	thisFriday: string;
-	thisSunday: string;
-	fridayPassed: string;
+	thisWeek: string;
+	thisMonth: string;
+	duration: string;
+	dates: string;
+	selectStart: string;
+	selectEnd: string;
 	clear: string;
 }
 
 export interface ScheduledDatePopoverOptions {
 	anchor: HTMLElement;
 	currentDate: string;
+	currentEnd?: string;
 	labels: ScheduledDatePopoverLabels;
 	locale?: string;
 	now?: Date;
-	onSelect: (date: string) => void;
+	onSelect: (date: string, end?: string) => void;
 	onClear?: () => void;
 }
 
@@ -59,30 +61,60 @@ export class ScheduledDatePopover {
 			this.options.labels.tomorrow,
 			formatCalendarDate(addCalendarDays(now, 1))
 		);
+		const monday = addCalendarDays(now, -((now.getDay() + 6) % 7));
 		this.addQuickAction(
 			quickActions,
-			this.options.labels.thisFriday,
-			getUpcomingWeekday(now, 5)
-				? formatCalendarDate(getUpcomingWeekday(now, 5) as Date)
-				: null,
-			this.options.labels.fridayPassed
+			this.options.labels.thisWeek,
+			formatCalendarDate(monday),
+			formatCalendarDate(addCalendarDays(monday, 6))
 		);
 		this.addQuickAction(
 			quickActions,
-			this.options.labels.thisSunday,
-			formatCalendarDate(getUpcomingWeekday(now, 0) ?? now)
+			this.options.labels.thisMonth,
+			formatCalendarDate(new Date(now.getFullYear(), now.getMonth(), 1)),
+			formatCalendarDate(new Date(now.getFullYear(), now.getMonth() + 1, 0))
 		);
 
+		const labels = this.options.labels;
+		const modes = root.createDiv("tn-plan-modes");
+		const duration = modes.createEl("button", { text: labels.duration, attr: { type: "button" } });
+		const dates = modes.createEl("button", { text: labels.dates, attr: { type: "button" } });
+		const hint = root.createDiv({ cls: "tn-plan-hint", attr: { "aria-live": "polite" } });
+		let start = "";
+		let byDate = Boolean(this.options.currentEnd);
 		const calendar = root.createDiv("tn-scheduled-date-popover__calendar");
-		new CalendarMonthGrid({
+		const grid = new CalendarMonthGrid({
 			container: calendar,
 			labels: this.options.labels,
 			locale: this.options.locale,
 			visibleMonth: parseCalendarDate(this.options.currentDate) ?? now,
 			selectedStart: this.options.currentDate,
+			selectedEnd: this.options.currentEnd,
 			today: now,
-			onSelect: (date) => this.select(date),
+			onSelect: (date) => {
+				if (!byDate) return this.select(date);
+				if (!start) {
+					start = date;
+					grid.setSelection(start);
+					hint.textContent = start + " · " + this.options.labels.selectEnd;
+					return;
+				}
+				if (date < start) this.select(date, start);
+				else this.select(start, date);
+			},
 		});
+		const setMode = (range: boolean) => {
+			byDate = range;
+			start = "";
+			duration.setAttribute("aria-pressed", String(!range));
+			dates.setAttribute("aria-pressed", String(range));
+			hint.hidden = !range;
+			hint.textContent = labels.selectStart;
+			grid.setSelection(this.options.currentDate, range ? this.options.currentEnd : "");
+		};
+		duration.addEventListener("click", () => setMode(false));
+		dates.addEventListener("click", () => setMode(true));
+		setMode(byDate);
 		if (this.options.currentDate && this.options.onClear) {
 			const actions = root.createDiv("tn-scheduled-date-popover__actions");
 			const clearButton = actions.createEl("button", {
@@ -116,25 +148,20 @@ export class ScheduledDatePopover {
 	private addQuickAction(
 		container: HTMLElement,
 		label: string,
-		date: string | null,
-		invalidNotice?: string
+		date: string,
+		end?: string
 	): void {
 		const button = container.createEl("button", {
 			text: label,
 			cls: "tn-scheduled-date-popover__quick-button",
 			attr: { type: "button" },
 		});
-		button.addEventListener("click", () => {
-			if (!date) {
-				if (invalidNotice) new Notice(invalidNotice);
-				return;
-			}
-			this.select(date);
-		});
+		button.addEventListener("click", () => this.select(date, end));
 	}
 
-	private select(date: string): void {
-		this.options.onSelect(date);
+	private select(date: string, end?: string): void {
+		if (end && end !== date) this.options.onSelect(date, end);
+		else this.options.onSelect(date);
 		this.close();
 	}
 
@@ -168,5 +195,8 @@ export class ScheduledDatePopover {
 		this.options.anchor.focus();
 	};
 
-	private readonly closeOnViewportChange = (): void => this.close();
+	private readonly closeOnViewportChange = (event: Event): void => {
+		if (event.type === "scroll" && this.root?.contains(event.target as Node)) return;
+		this.close();
+	};
 }

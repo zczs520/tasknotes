@@ -173,6 +173,7 @@ function createTaskInfoFromProperties(
 		"archived",
 		"due",
 		"scheduled",
+		"scheduledEnd",
 		"contexts",
 		"projects",
 		"tags",
@@ -238,6 +239,7 @@ function createTaskInfoFromProperties(
 		archived: props.archived === true,
 		due: toOptionalString(props.due),
 		scheduled: toOptionalString(props.scheduled),
+		scheduledEnd: toOptionalString(props.scheduledEnd),
 		contexts: toStringArray(props.contexts),
 		projects: toStringArray(props.projects),
 		tags: toStringArray(props.tags),
@@ -294,6 +296,8 @@ function enrichTaskInfoFromCache(
 
 	const enriched = {
 		...cachedTask,
+		scheduled: taskInfo.scheduled ?? cachedTask.scheduled,
+		scheduledEnd: taskInfo.scheduled ? taskInfo.scheduledEnd : cachedTask.scheduledEnd,
 		basesData: taskInfo.basesData,
 		customProperties: mergeCustomProperties(
 			cachedTask.customProperties,

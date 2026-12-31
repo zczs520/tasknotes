@@ -10,7 +10,7 @@ import {
 
 function task(
 	path: string,
-	dates: Pick<TaskInfo, "scheduled" | "dateCreated" | "completedDate"> = {}
+	dates: Pick<TaskInfo, "scheduled" | "scheduledEnd" | "dateCreated" | "completedDate"> = {}
 ): TaskInfo {
 	return {
 		title: path,
@@ -24,6 +24,17 @@ function task(
 
 describe("Kanban time filter", () => {
 	const now = new Date(2026, 6, 30, 12);
+	it("includes both weeks and months, including the final Monday", () => {
+		const span = task("span", { scheduled: "2026-07-31T14:00", scheduledEnd: "2026-08-03" });
+		const monday = new Date(2026, 7, 3);
+		for (const date of [now, monday]) {
+			for (const preset of ["this-week", "this-month"] as const) {
+				expect(filterKanbanTasksByTime([span], { field: "scheduled", preset }, date)).toEqual([span]);
+			}
+		}
+		expect(filterKanbanTasksByTime([span], { field: "scheduled", preset: "today" }, new Date(2026, 7, 4))).toEqual([]);
+		expect(filterKanbanTasksByTime([span], { field: "completed", preset: "today" }, monday)).toEqual([]);
+	});
 	const tasks = [
 		task("sunday.md", {
 			scheduled: "2026-07-26",

@@ -79,6 +79,7 @@ import {
 	isKanbanListTypeProperty,
 	isKanbanPriorityGroupingProperty,
 	isKanbanStatusGroupingProperty,
+	mergeKanbanOrder,
 	moveKanbanOrderKey,
 	normalizeKanbanOrderConfig,
 	normalizeKanbanWipLimitsConfig,
@@ -92,6 +93,7 @@ import { findGoalForTags, parseGoalTarget } from "../goals/goalCalculations";
 import { buildTimeStatisticsSegments, getTimeStatisticsRange } from "../utils/timeStatistics";
 import {
 	filterVisibleSwimLanes,
+	getSwimLaneVisibilityKey,
 	isSwimLaneVisible,
 	syncAvailableSwimLanes,
 } from "./kanbanSwimLaneVisibility";
@@ -319,6 +321,12 @@ export class KanbanView extends BasesViewBase {
 	private projectColumnProperty: string | null = null;
 	private layoutSwitch: HTMLElement | null = null;
 	private columnWidth = 280;
+	private fitColumns = true;
+	private showTimeFilter = true;
+	private showLayoutSwitch = true;
+	private showLaneSelector = true;
+	private showSearchBox = true;
+	private laneSelector: HTMLDetailsElement | null = null;
 	private boardFullWidth = false;
 	private boardWidth = DEFAULT_KANBAN_BOARD_WIDTH;
 	private boardSideMargin = DEFAULT_KANBAN_BOARD_SIDE_MARGIN;
@@ -368,6 +376,10 @@ export class KanbanView extends BasesViewBase {
 		this.readViewOptions();
 		// Call parent onload which sets up container and listeners
 		super.onload();
+		this.registerDomEvent(this.containerEl.ownerDocument, "pointerdown", (event) => {
+			const menu = this.laneSelector;
+			if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+		}, true);
 	}
 
 	/**
@@ -443,6 +455,7 @@ export class KanbanView extends BasesViewBase {
 			this.swimLanePropertyId = projectMode
 				? `note.${this.plugin.fieldMapper.toUserField("status")}`
 				: configuredLane;
+			this.fitColumns = this.config.get("fitColumns") !== false;
 			this.columnWidth = (this.config.get("columnWidth") as number) || 280;
 			const boardLayout = normalizeKanbanBoardLayout(
 				this.config.get("boardFullWidth"),
@@ -482,9 +495,12 @@ export class KanbanView extends BasesViewBase {
 			}
 			this.cardLayout = normalizeKanbanCardLayout(this.config.get("cardLayout"));
 
-			// Read enableSearch toggle (default: false for backward compatibility)
-			const enableSearchValue = this.config.get("enableSearch");
-			this.enableSearch = (enableSearchValue as boolean) ?? true;
+			this.showSearchBox = this.config.get("enableSearch") !== false;
+			this.showTimeFilter = this.config.get("showTimeFilter") !== false;
+			this.showLayoutSwitch = this.config.get("showLayoutSwitch") !== false;
+			this.showLaneSelector = this.config.get("showLaneSelector") !== false;
+			this.enableSearch = this.showSearchBox || this.showTimeFilter ||
+				this.showLayoutSwitch || (this.showLaneSelector && !!this.swimLanePropertyId);
 			this.timeFilterField = normalizeKanbanTimeFilterField(
 				this.config.get(KANBAN_TIME_FILTER_CONFIG_KEYS.field)
 			);
@@ -553,13 +569,198 @@ export class KanbanView extends BasesViewBase {
 			yesterday: this.plugin.i18n.translate("views.kanban.timeFilter.yesterday"),
 			thisWeek: this.plugin.i18n.translate("views.kanban.timeFilter.thisWeek"),
 			lastWeek: this.plugin.i18n.translate("views.kanban.timeFilter.lastWeek"),
+			thisMonth: this.plugin.i18n.translate("views.kanban.timeFilter.thisMonth"),
 			all: this.plugin.i18n.translate("views.kanban.timeFilter.all"),
 			custom: this.plugin.i18n.translate("views.kanban.timeFilter.custom"),
 		};
 	}
 
+	private setupLaneSelector(keys: string[]): void {
+		if (!this.searchContainerEl || !this.showLaneSelector) return;
+		if (!keys.length) {
+			this.laneSelector?.remove();
+			this.laneSelector = null;
+			return;
+		}
+		if (this.laneSelector?.parentElement !== this.searchContainerEl) {
+			const menu = this.searchContainerEl.createEl("details", { cls: "tn-lane-selector" });
+			menu.createEl("summary");
+			menu.createDiv("tn-lane-options");
+			menu.addEventListener("keydown", (event) => {
+				if (event.key === "Escape") {
+					menu.open = false;
+					menu.querySelector("summary")?.focus();
+				}
+			});
+			menu.addEventListener("focusout", (event) => {
+				if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) {
+					menu.open = false;
+				}
+			});
+			this.laneSelector = menu;
+		}
+		const menu = this.laneSelector;
+		const t = (key: string) => this.plugin.i18n.translate("views.basesViewSettings.kanban." + key);
+		const title = t("visibleSwimLanes");
+		const visible = keys.filter((key) => isSwimLaneVisible(this.config, key));
+		menu.querySelector("summary")!.textContent = title + " " + visible.length + "/" + keys.length;
+		setIcon(menu.querySelector("summary")!.createSpan(), "chevron-down");
+		const list = menu.querySelector<HTMLElement>(".tn-lane-options")!;
+		const property = this.projectColumnProperty ?? this.swimLanePropertyId;
+		const signature = JSON.stringify([this.projectColumnProperty, property, keys]);
+		if (list.dataset.keys !== signature) {
+			list.empty();
+			list.dataset.keys = signature;
+			const search = list.createEl("input", {
+				cls: "tn-lane-search",
+				attr: { type: "search", placeholder: t("searchLanes"), "aria-label": t("searchLanes") },
+			});
+			const rows = list.createDiv("tn-lane-rows");
+			let dragged: string | null = null;
+			let order = [...keys];
+			const clearDrag = () => {
+				dragged = null;
+				rows.querySelectorAll(".is-before, .is-after").forEach((row) => {
+					row.classList.remove("is-before", "is-after");
+				});
+			};
+			const empty = list.createDiv({ cls: "tn-lane-empty", text: t("noLanesFound") });
+			const choices = keys.map((key) => {
+				const name = key === "None" ? t("noLane") : key;
+				const label = rows.createEl("button", { attr: { type: "button", role: "checkbox" } });
+				label.createSpan({ text: name, cls: "tn-lane-name" });
+				const handle = label.createSpan({
+					cls: "tn-lane-grip",
+					attr: {
+						draggable: "true",
+						title: this.plugin.i18n.translate("views.kanban.reorderSwimLane", { swimLane: name }),
+					},
+				});
+				setIcon(handle, "grip-vertical");
+				setIcon(label.createSpan(), "check");
+				label.setAttribute("aria-keyshortcuts", "Alt+ArrowUp Alt+ArrowDown");
+				handle.addEventListener("dragstart", (event) => {
+					if (!event.dataTransfer) return;
+					event.stopPropagation();
+					dragged = key;
+					event.dataTransfer.effectAllowed = "move";
+					event.dataTransfer.setData("application/x-taskquence-lane", key);
+					event.dataTransfer.setDragImage(label, 12, 16);
+				});
+				handle.addEventListener("dragend", clearDrag);
+				const position = (event: DragEvent) => {
+					const rect = label.getBoundingClientRect();
+					return event.clientY < rect.top + rect.height / 2 ? "before" : "after";
+				};
+				label.addEventListener("dragover", (event) => {
+					if (dragged === null) return;
+					event.preventDefault();
+					event.stopPropagation();
+					label.classList.toggle("is-before", dragged !== key && position(event) === "before");
+					label.classList.toggle("is-after", dragged !== key && position(event) === "after");
+				});
+				label.addEventListener("dragleave", () => label.classList.remove("is-before", "is-after"));
+				label.addEventListener("drop", (event) => {
+					if (dragged === null) return;
+					event.preventDefault();
+					event.stopPropagation();
+					const source = dragged;
+					clearDrag();
+					move(source, key, position(event));
+				});
+				label.addEventListener("keydown", (event) => {
+					if (!event.altKey || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+					event.preventDefault();
+					event.stopPropagation();
+					const up = event.key === "ArrowUp";
+					const visible = order.filter((id) => !buttons.get(id)?.hidden);
+					const target = visible[visible.indexOf(key) + (up ? -1 : 1)];
+					if (target !== undefined) move(key, target, up ? "before" : "after");
+				});
+				label.addEventListener("click", () => {
+					const checked = label.getAttribute("aria-checked") === "true";
+					label.setAttribute("aria-checked", String(!checked));
+				});
+				return { key, label, name };
+			});
+			const buttons = new Map(choices.map(({ key, label }) => [key, label]));
+			const move = (source: string, target: string, side: "before" | "after") => {
+				const shown = order.filter((id) => !buttons.get(id)?.hidden);
+				const next = moveKanbanOrderKey(shown, source, target, side);
+				const button = buttons.get(source);
+				if (!next || !button) return;
+				order = mergeKanbanOrder(order, next);
+				for (const key of order) {
+					const row = buttons.get(key);
+					if (row) rows.appendChild(row);
+				}
+				button.focus({ preventScroll: true });
+				button.scrollIntoView?.({ block: "nearest" });
+			};
+			const reset = () => {
+				clearDrag();
+				order = [...keys];
+				for (const { label, key } of choices) {
+					rows.appendChild(label);
+					label.setAttribute("aria-checked", String(isSwimLaneVisible(this.config, key)));
+				}
+			};
+			reset();
+			const actions = list.createDiv("tn-lane-actions");
+			const cancel = actions.createEl("button", {
+				text: this.plugin.i18n.translate("common.cancel"), attr: { type: "button" },
+			});
+			const confirm = actions.createEl("button", {
+				text: this.plugin.i18n.translate("common.confirm"), cls: "mod-cta", attr: { type: "button" },
+			});
+			cancel.addEventListener("click", () => {
+				reset();
+				menu.open = false;
+				menu.querySelector("summary")?.focus();
+			});
+			confirm.addEventListener("click", () => {
+				menu.open = false;
+				menu.querySelector("summary")?.focus();
+				let changed = false;
+				for (const { key, label } of choices) {
+					const checked = label.getAttribute("aria-checked") === "true";
+					if (checked === isSwimLaneVisible(this.config, key)) continue;
+					this.setPresentationConfig(getSwimLaneVisibilityKey(key), checked);
+					changed = true;
+				}
+				if (property && order.some((key, index) => key !== keys[index])) {
+					const columns = Boolean(this.projectColumnProperty);
+					const orders = columns ? this.columnOrders : this.swimLaneOrders;
+					// Keep positions belonging to lanes excluded by date or search filters.
+					const previous = getConfiguredKanbanOrder(orders, property) ?? [];
+					orders[property] = mergeKanbanOrder(previous, order);
+					this.setPresentationConfig(columns ? "columnOrder" : "swimLaneOrder", JSON.stringify(orders));
+					changed = true;
+				}
+				if (changed) void this.render();
+			});
+			const filter = () => {
+				const query = search.value.trim().toLocaleLowerCase();
+				for (const { label, name } of choices) {
+					label.hidden = !name.toLocaleLowerCase().includes(query);
+				}
+				empty.hidden = choices.some(({ label }) => !label.hidden);
+			};
+			search.addEventListener("input", filter);
+			menu.ontoggle = () => {
+				reset();
+				if (menu.open) search.focus({ preventScroll: true });
+				else {
+					search.value = "";
+					filter();
+				}
+			};
+			filter();
+		}
+	}
+
 	private setupLayoutSwitch(): void {
-		if (!this.enableSearch || !this.searchContainerEl) {
+		if (!this.showLayoutSwitch || !this.searchContainerEl) {
 			this.layoutSwitch?.remove();
 			this.layoutSwitch = null;
 			return;
@@ -602,7 +803,7 @@ export class KanbanView extends BasesViewBase {
 	}
 
 	private setupTimeFilterControls(): void {
-		if (!this.enableSearch || !this.searchContainerEl) {
+		if (!this.showTimeFilter || !this.searchContainerEl) {
 			this.timeFilterControls?.destroy();
 			this.timeFilterControls = null;
 			return;
@@ -958,6 +1159,15 @@ export class KanbanView extends BasesViewBase {
 		// Now that config is loaded, setup search (idempotent: will only create once)
 		if (this.rootElement) {
 			this.setupSearch(this.rootElement);
+			this.searchContainerEl?.classList.toggle("tn-hide-search", !this.showSearchBox);
+			if (!this.showSearchBox) {
+				this.currentSearchTerm = "";
+				this.searchBox?.clear();
+			}
+			if (!this.showLaneSelector || !this.swimLanePropertyId) {
+				this.laneSelector?.remove();
+				this.laneSelector = null;
+			}
 			this.setupTimeFilterControls();
 			this.setupLayoutSwitch();
 		}
@@ -1017,7 +1227,7 @@ export class KanbanView extends BasesViewBase {
 
 			const timeFilteredTasks = filterKanbanTasksByTime(
 				taskNotes,
-				this.getTimeFilterState(),
+				this.showTimeFilter ? this.getTimeFilterState() : { field: "scheduled", preset: "all" },
 				new Date(),
 				(task) => this.getTaskFileCreatedTime(task)
 			);
@@ -1517,8 +1727,9 @@ export class KanbanView extends BasesViewBase {
 	}
 
 	private appendCardFooter(card: HTMLElement, task: TaskInfo): void {
-		this.decorateGoalAttribution(card, task);
-		appendKanbanStartAction(card, task, this.plugin);
+		const content = card.querySelector<HTMLElement>(".task-card__content") ?? card;
+		this.decorateGoalAttribution(content, task);
+		appendKanbanStartAction(card, task, this.plugin, content);
 	}
 
 	private decorateGoalAttribution(card: HTMLElement, task: TaskInfo): void {
@@ -2044,6 +2255,7 @@ export class KanbanView extends BasesViewBase {
 				const counts = getKanbanColumnTaskCounts(rows, visibleKeys);
 				visibleKeys.sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0));
 			}
+			this.setupLaneSelector(mergeKanbanOrder(available, visibleKeys));
 			await this.renderSwimLaneTable(rows, visibleKeys, pathToProps, groupByPropertyId);
 			return;
 		}
@@ -2053,6 +2265,7 @@ export class KanbanView extends BasesViewBase {
 			Array.from(swimLanes.keys())
 		);
 		syncAvailableSwimLanes(this.config, availableSwimLaneKeys);
+		this.setupLaneSelector(availableSwimLaneKeys);
 		const visibleSwimLanes = filterVisibleSwimLanes(this.config, swimLanes);
 		const orderedSwimLanes = this.applySwimLaneOrderToMap(
 			this.swimLanePropertyId,
@@ -2079,11 +2292,15 @@ export class KanbanView extends BasesViewBase {
 	): Promise<void> {
 		if (!this.boardEl) return;
 
-		// Set CSS variables for column width and swimlane max height
-		this.boardEl.style.setProperty("--kanban-column-width", `${this.columnWidth}px`);
+		const count = Math.max(1, columnKeys.length);
+		const gaps = (count - 1) * 12;
+		const width = this.fitColumns
+			? "max(220px, calc((100cqi - " + gaps + "px) / " + count + "))"
+			: this.columnWidth + "px";
+		this.boardEl.style.setProperty("--kanban-column-width", width);
 		this.boardEl.style.setProperty(
 			"--kanban-swimlane-grid-width",
-			`${Math.max(0, columnKeys.length * this.columnWidth + Math.max(0, columnKeys.length - 1) * 12)}px`
+			"calc(" + count + " * " + width + " + " + gaps + "px)"
 		);
 		this.boardEl.style.setProperty(
 			"--kanban-swimlane-max-height",
@@ -2309,7 +2526,9 @@ export class KanbanView extends BasesViewBase {
 		const doc = this.containerEl.ownerDocument;
 		const column = doc.createElement("div");
 		column.className = "kanban-view__column";
-		column.style.width = `${this.columnWidth}px`;
+		if (this.fitColumns) {
+			column.classList.add("tn-fit-column");
+		} else column.style.width = `${this.columnWidth}px`;
 		column.setAttribute("data-group", groupKey);
 		this.applyStatusTone(column, groupKey, groupByPropertyId);
 		const isUnknownStatusColumn = this.isUnknownStatusGroup(groupKey, groupByPropertyId);

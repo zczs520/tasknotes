@@ -17,6 +17,7 @@ describe("Kanban time filter controls", () => {
 				yesterday: "昨日",
 				thisWeek: "本周",
 				lastWeek: "上周",
+				thisMonth: "本月",
 				all: "全部",
 				custom: "自定义时间",
 			},
@@ -37,6 +38,7 @@ describe("Kanban time filter controls", () => {
 			"昨日",
 			"本周",
 			"上周",
+			"本月",
 			"全部",
 			"自定义时间",
 		]);

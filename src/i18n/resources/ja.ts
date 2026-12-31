@@ -304,6 +304,17 @@ export const ja: TranslationTree = {
 		},
 		basesViewSettings: {
 			kanban: {
+				toolbar: "ツールバー",
+				searchBox: "検索欄",
+				filterBar: "期間フィルター",
+				layoutSwitch: "列の切り替え",
+				searchLanes: "レーンを検索",
+				noLane: "未分類",
+				noLanesFound: "該当するレーンなし",
+				laneSelector: "レーン選択",
+				fitColumns: "列幅を自動調整",
+				dimensions: "ボードのサイズ",
+				visibleSwimLanes: "表示するレーン",
 				projectColumns: "プロジェクトを列、ステータスを行に表示",
 			},
 		},
@@ -341,6 +352,7 @@ export const ja: TranslationTree = {
 			reorderSwimLane: "ドラッグしてスイムレーン「{swimLane}」を並べ替え",
 			tagsLabel: "タグ",
 			timeFilter: {
+				selectEnd: "終了日を選択",
 				ariaLabel: "{field}で絞り込む",
 				fieldButtonLabel: "日付フィールド：{field}",
 				fields: {
@@ -3327,6 +3339,11 @@ export const ja: TranslationTree = {
 			dailyTooltip: "デイリーノート",
 		},
 		taskCard: {
+			scheduledPicker: {
+				duration: "単日",
+				dates: "期間",
+				selectStart: "開始日を選択",
+			},
 			labels: {
 				due: "期限",
 				scheduled: "予定",

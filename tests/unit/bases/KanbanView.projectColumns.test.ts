@@ -35,6 +35,72 @@ function setup(lane = "note.tags") {
 	return { view, values, container };
 }
 
+it.each(["columnOrder", "swimLaneOrder"])("stages and confirms %s in the lane selector", (setting) => {
+	const { view, values, container } = setup();
+	if (setting === "swimLaneOrder") {
+		container.querySelector<HTMLButtonElement>('[data-layout="default"]')!.click();
+	}
+	const previous = JSON.stringify({ "note.tags": ["A", "Absent", "B", "C"] });
+	values.set(setting, previous);
+	view.render();
+	view.setupLaneSelector(["A", "B", "C"]);
+	const menu = container.querySelector<HTMLDetailsElement>(".tn-lane-selector")!;
+	const names = () => Array.from(menu.querySelectorAll(".tn-lane-name"), (node) => node.textContent);
+	menu.open = true;
+	const last = menu.querySelectorAll("button[role=checkbox]")[2];
+	last.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", altKey: true }));
+	expect(names()).toEqual(["A", "C", "B"]);
+	expect(values.get(setting)).toBe(previous);
+	menu.querySelector<HTMLButtonElement>(".tn-lane-actions button")!.click();
+	expect(names()).toEqual(["A", "B", "C"]);
+	menu.open = true;
+	const start = new Event("dragstart", { bubbles: true });
+	Object.assign(start, { dataTransfer: { setData: jest.fn(), setDragImage: jest.fn() } });
+	last.querySelector(".tn-lane-grip")!.dispatchEvent(start);
+	menu.querySelector("button[role=checkbox]")!.dispatchEvent(new MouseEvent("drop", { clientY: -1 }));
+	expect(names()).toEqual(["C", "A", "B"]);
+	menu.querySelector<HTMLButtonElement>(".tn-lane-actions .mod-cta")!.click();
+	expect(JSON.parse(values.get(setting) as string)["note.tags"]).toEqual(["C", "Absent", "A", "B"]);
+	expect(values.has(getSwimLaneVisibilityKey("C"))).toBe(false);
+});
+
+it("keeps lane choices when search and layout controls are hidden", () => {
+	const { view, values, container } = setup();
+	values.set("enableSearch", false);
+	values.set("showLayoutSwitch", false);
+	view.render();
+	view.setupTimeFilterControls();
+	view.setupLaneSelector(["A", "Hidden"]);
+	expect(container.querySelector(".tn-kanban-layout-switch")).toBeNull();
+	expect(container.querySelector(".tn-kanban-time-filter")).toBeTruthy();
+	const menu = container.querySelector<HTMLDetailsElement>(".tn-lane-selector")!;
+	menu.open = true;
+	const rows = menu.querySelectorAll<HTMLButtonElement>('[role="checkbox"]');
+	expect(rows[1].getAttribute("aria-checked")).toBe("false");
+	rows[1].querySelector("span")!.click();
+	rows[0].click();
+	expect(values.get(getSwimLaneVisibilityKey("Hidden"))).toBe(false);
+	expect(menu.open).toBe(true);
+	menu.querySelector<HTMLButtonElement>(".tn-lane-actions button")!.click();
+	expect(menu.open).toBe(false);
+	expect(rows[1].getAttribute("aria-checked")).toBe("false");
+	menu.open = true;
+	rows[0].click();
+	const search = menu.querySelector<HTMLInputElement>(".tn-lane-search")!;
+	search.value = "hid";
+	search.dispatchEvent(new Event("input"));
+	expect(rows[0].hidden).toBe(true);
+	rows[1].click();
+	menu.querySelector<HTMLButtonElement>(".tn-lane-actions .mod-cta")!.click();
+	expect(menu.open).toBe(false);
+	expect(values.get(getSwimLaneVisibilityKey("A"))).toBe(false);
+	expect(values.get(getSwimLaneVisibilityKey("Hidden"))).toBe(true);
+	values.set("showTimeFilter", false);
+	view.render();
+	view.setupTimeFilterControls();
+	expect(container.querySelector(".tn-kanban-time-filter")).toBeNull();
+});
+
 it("keeps project visibility on columns and groups multiple tags and unassigned tasks by status", async () => {
 	const { view } = setup();
 	const tasks = [

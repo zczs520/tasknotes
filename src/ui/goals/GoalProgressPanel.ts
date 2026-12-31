@@ -722,15 +722,17 @@ function renderGoalStrip(
 	if (state === "off") {
 		const badge = panel.createEl("button", {
 			cls: "tn-goal-strip__badge",
-			attr: { type: "button", "aria-label": "展开目标横幅" },
+			attr: { type: "button" },
 		});
-		badge.createSpan({ cls: "tn-goal-strip__badge-dot" });
-		badge.createSpan({
-			text: `${chinese ? "目标" : "Goals"} ${complete}/${actionable.length}`,
-		});
-		if (staleMilestones.length) {
-			badge.createSpan({ text: `⚑${staleMilestones.length}` });
-		}
+		const progress = String(complete) + "/" + actionable.length;
+		const reminder = staleMilestones.length
+			? " · " + (chinese ? "待更新里程碑 " : "Milestones to update ") + staleMilestones.length
+			: "";
+		badge.title = (chinese ? "展开目标横幅 " : "Show goals ") + progress + reminder;
+		badge.setAttribute("aria-label", badge.title);
+		setIcon(badge.createSpan(), "target");
+		badge.createSpan({ text: progress });
+		if (staleMilestones.length) badge.createSpan({ cls: "tn-goal-strip__badge-dot" });
 		badge.addEventListener("click", () => setState("bar"));
 		return;
 	}

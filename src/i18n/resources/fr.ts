@@ -311,6 +311,17 @@ export const fr: TranslationTree = {
 		},
 		basesViewSettings: {
 			kanban: {
+				toolbar: "Barre d’outils",
+				searchBox: "Champ de recherche",
+				filterBar: "Filtre temporel",
+				layoutSwitch: "Disposition des colonnes",
+				searchLanes: "Rechercher un couloir",
+				noLane: "Sans groupe",
+				noLanesFound: "Aucun couloir trouvé",
+				laneSelector: "Sélection des couloirs",
+				fitColumns: "Ajuster la largeur des colonnes",
+				dimensions: "Dimensions du tableau",
+				visibleSwimLanes: "Couloirs visibles",
 				projectColumns: "Afficher les projets en colonnes et les statuts en lignes",
 			},
 		},
@@ -348,6 +359,7 @@ export const fr: TranslationTree = {
 			reorderSwimLane: "Faites glisser pour réorganiser le couloir « {swimLane} »",
 			tagsLabel: "Étiquettes",
 			timeFilter: {
+				selectEnd: "Choisir la date de fin",
 				ariaLabel: "Filtrer par {field}",
 				fieldButtonLabel: "Champ de date : {field}",
 				fields: {
@@ -3411,6 +3423,11 @@ export const fr: TranslationTree = {
 			dailyTooltip: "Note quotidienne",
 		},
 		taskCard: {
+			scheduledPicker: {
+				duration: "Un jour",
+				dates: "Période",
+				selectStart: "Choisir la date de début",
+			},
 			labels: {
 				due: "Échéance",
 				scheduled: "Planifié",

@@ -14,7 +14,8 @@ const tasknotesLogger = createTaskNotesLogger({ tag: "Bases/KanbanCardActions" }
 export function appendKanbanStartAction(
 	card: HTMLElement,
 	task: TaskInfo,
-	plugin: TaskNotesPlugin
+	plugin: TaskNotesPlugin,
+	container: HTMLElement = card
 ): void {
 	const current = plugin.statusManager.getStatusConfig(card.dataset.status ?? task.status);
 	if (current?.isCompleted || current?.isSkipped || current?.id === "in-progress") return;
@@ -23,7 +24,7 @@ export function appendKanbanStartAction(
 		.find((status) => status.id === "in-progress");
 	if (!progress) return;
 
-	const button = card.createEl("button", {
+	const button = container.createEl("button", {
 		cls: "tn-kanban-start-task",
 		text: plugin.i18n.translate("views.kanban.startTask"),
 		attr: { type: "button" },

@@ -6,6 +6,7 @@ export type KanbanTimeFilterPreset =
 	| "yesterday"
 	| "this-week"
 	| "last-week"
+	| "this-month"
 	| "all"
 	| "custom";
 
@@ -44,6 +45,7 @@ export function normalizeKanbanTimeFilterPreset(value: unknown): KanbanTimeFilte
 	return value === "today" ||
 		value === "yesterday" ||
 		value === "last-week" ||
+		value === "this-month" ||
 		value === "all" ||
 		value === "custom"
 		? value
@@ -147,6 +149,13 @@ export function getKanbanTimeRange(
 		};
 	}
 
+	if (state.preset === "this-month") {
+		return {
+			start: new Date(now.getFullYear(), now.getMonth(), 1),
+			endExclusive: new Date(now.getFullYear(), now.getMonth() + 1, 1),
+		};
+	}
+
 	const thisWeekStart = startOfLocalWeek(now);
 	if (state.preset === "this-week") {
 		return {
@@ -200,7 +209,9 @@ export function filterKanbanTasksByTime(
 		if (!taskTime || Number.isNaN(taskTime.getTime())) {
 			return false;
 		}
-		if (range.start && taskTime < range.start) {
+		const end = state.field === "scheduled" ? parseLocalDateInput(task.scheduledEnd) : null;
+		const last = end && end > taskTime ? end : taskTime;
+		if (range.start && last < range.start) {
 			return false;
 		}
 		if (range.endExclusive && taskTime >= range.endExclusive) {

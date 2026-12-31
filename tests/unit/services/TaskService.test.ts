@@ -841,6 +841,22 @@ describe('TaskService', () => {
       expect(result.completedDate).toBeUndefined();
     });
 
+    it('writes both planned dates together and clears the end on single-day selection', async () => {
+      const fields: Record<string, unknown> = { due: '2027-01-10' };
+      mockPlugin.app.fileManager.processFrontMatter.mockImplementation(async (_file, fn) => {
+        fn(fields);
+      });
+      const range = await taskService.updateProperty(task, 'scheduled', '2026-12-30', {
+        scheduledEnd: '2027-01-04',
+      });
+      expect(fields).toMatchObject({ scheduled: '2026-12-30', scheduledEnd: '2027-01-04' });
+      expect(mockPlugin.fieldMapper.mapFromFrontmatter(fields, task.path).scheduledEnd).toBe('2027-01-04');
+      expect(range.scheduledEnd).toBe('2027-01-04');
+      await taskService.updateProperty(range, 'scheduled', '2026-12-30');
+      expect(fields).not.toHaveProperty('scheduledEnd');
+      expect(fields.due).toBe('2027-01-10');
+    });
+
     it('should remove empty due/scheduled dates', async () => {
       await taskService.updateProperty(task, 'due', undefined);
 

@@ -304,6 +304,17 @@ export const ko: TranslationTree = {
 		},
 		basesViewSettings: {
 			kanban: {
+				toolbar: "도구 모음",
+				searchBox: "검색창",
+				filterBar: "기간 필터",
+				layoutSwitch: "열 전환",
+				searchLanes: "스윔레인 검색",
+				noLane: "그룹 없음",
+				noLanesFound: "일치하는 스윔레인 없음",
+				laneSelector: "스윔레인 선택",
+				fitColumns: "열 너비 자동 조정",
+				dimensions: "보드 크기",
+				visibleSwimLanes: "표시할 스윔레인",
 				projectColumns: "프로젝트를 열로, 상태를 행으로 표시",
 			},
 		},
@@ -341,6 +352,7 @@ export const ko: TranslationTree = {
 			reorderSwimLane: '드래그하여 "{swimLane}" 스윔레인 순서 변경',
 			tagsLabel: "태그",
 			timeFilter: {
+				selectEnd: "종료일 선택",
 				ariaLabel: "{field}(으)로 필터링",
 				fieldButtonLabel: "날짜 필드: {field}",
 				fields: {
@@ -3276,6 +3288,11 @@ export const ko: TranslationTree = {
 			dailyTooltip: "데일리 노트",
 		},
 		taskCard: {
+			scheduledPicker: {
+				duration: "하루",
+				dates: "기간",
+				selectStart: "시작일 선택",
+			},
 			labels: {
 				due: "마감일",
 				scheduled: "예정일",

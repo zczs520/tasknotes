@@ -69,7 +69,7 @@ export class FieldMapper {
 			frontmatter !== null && typeof frontmatter === "object" && !Array.isArray(frontmatter)
 				? (frontmatter as Record<string, unknown>)
 				: undefined;
-		return mapTaskFromFrontmatter(
+		const task: Partial<TaskInfo> = mapTaskFromFrontmatter(
 			this.mapping,
 			frontmatterRecord,
 			filePath,
@@ -78,6 +78,10 @@ export class FieldMapper {
 			this.statuses,
 			this.priorities
 		);
+		if (typeof frontmatterRecord?.scheduledEnd === "string") {
+			task.scheduledEnd = frontmatterRecord.scheduledEnd;
+		}
+		return task;
 	}
 
 	/**
@@ -90,7 +94,11 @@ export class FieldMapper {
 		taskTag?: string,
 		storeTitleInFilename?: boolean
 	): Record<string, unknown> {
-		return mapTaskToFrontmatter(this.mapping, taskData, taskTag, storeTitleInFilename, this.userFields);
+		const fields = mapTaskToFrontmatter(
+			this.mapping, taskData, taskTag, storeTitleInFilename, this.userFields
+		);
+		if (taskData.scheduledEnd) fields.scheduledEnd = taskData.scheduledEnd;
+		return fields;
 	}
 
 	/**

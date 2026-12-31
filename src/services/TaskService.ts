@@ -559,7 +559,7 @@ export class TaskService {
 		task: TaskInfo,
 		property: keyof TaskInfo,
 		value: unknown,
-		options: { silent?: boolean } = {}
+		options: { silent?: boolean; scheduledEnd?: string } = {}
 	): Promise<TaskInfo> {
 		try {
 			const file = this.plugin.app.vault.getAbstractFileByPath(task.path);
@@ -582,6 +582,7 @@ export class TaskService {
 			});
 
 			if (property === "scheduled") {
+				updatePlan.updatedTask.scheduledEnd = value ? options.scheduledEnd : undefined;
 				applyGoogleCalendarRecurringExceptionForScheduledChange(
 					freshTask,
 					updatePlan.normalizedValue,
@@ -601,6 +602,13 @@ export class TaskService {
 				);
 				const dateModifiedField = this.plugin.fieldMapper.toUserField("dateModified");
 				const completedDateField = this.plugin.fieldMapper.toUserField("completedDate");
+				if (property === "scheduled") {
+					this.writeOptionalFrontmatterField(
+						frontmatter,
+						"scheduledEnd",
+						updatePlan.updatedTask.scheduledEnd
+					);
+				}
 				applyTaskPropertyFrontmatterChange({
 					frontmatter,
 					property,

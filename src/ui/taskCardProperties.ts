@@ -148,14 +148,18 @@ function attachDateClickHandler(
 			const currentTime = getTimePart(currentValue || "");
 			new ScheduledDatePopover({
 				anchor: span,
+				currentEnd: task.scheduledEnd,
 				currentDate: getDatePart(currentValue || ""),
 				locale: plugin.i18n.getCurrentLocale(),
 				labels: {
 					today: plugin.i18n.translate("contextMenus.date.basic.today"),
 					tomorrow: plugin.i18n.translate("contextMenus.date.basic.tomorrow"),
-					thisFriday: plugin.i18n.translate("ui.taskCard.scheduledPicker.thisFriday"),
-					thisSunday: plugin.i18n.translate("ui.taskCard.scheduledPicker.thisSunday"),
-					fridayPassed: plugin.i18n.translate("ui.taskCard.scheduledPicker.fridayPassed"),
+					thisWeek: plugin.i18n.translate("views.kanban.timeFilter.thisWeek"),
+					thisMonth: plugin.i18n.translate("views.kanban.timeFilter.thisMonth"),
+					duration: plugin.i18n.translate("ui.taskCard.scheduledPicker.duration"),
+					dates: plugin.i18n.translate("ui.taskCard.scheduledPicker.dates"),
+					selectStart: plugin.i18n.translate("ui.taskCard.scheduledPicker.selectStart"),
+					selectEnd: plugin.i18n.translate("views.kanban.timeFilter.selectEnd"),
 					clear: plugin.i18n.translate("contextMenus.date.clearDate"),
 					previousMonth: plugin.i18n.translate(
 						"ui.taskCard.scheduledPicker.previousMonth"
@@ -163,9 +167,9 @@ function attachDateClickHandler(
 					nextMonth: plugin.i18n.translate("ui.taskCard.scheduledPicker.nextMonth"),
 					chooseDate: plugin.i18n.translate("ui.taskCard.scheduledPicker.chooseDate"),
 				},
-				onSelect: (dateValue) => {
+				onSelect: (dateValue, end) => {
 					const finalValue = currentTime ? `${dateValue}T${currentTime}` : dateValue;
-					void updateTaskDate(task, plugin, dateType, finalValue);
+					void updateTaskDate(task, plugin, dateType, finalValue, end);
 				},
 				onClear: () => void updateTaskDate(task, plugin, dateType, undefined),
 			}).show();
@@ -193,10 +197,12 @@ async function updateTaskDate(
 	task: TaskInfo,
 	plugin: TaskNotesPlugin,
 	dateType: "due" | "scheduled",
-	value: string | undefined
+	value: string | undefined,
+	scheduledEnd?: string
 ): Promise<void> {
 	try {
-		await plugin.updateTaskProperty(task, dateType, value);
+		if (scheduledEnd) await plugin.updateTaskProperty(task, dateType, value, { scheduledEnd });
+		else await plugin.updateTaskProperty(task, dateType, value);
 	} catch (error) {
 		const errorMessage = error instanceof Error ? error.message : String(error);
 		tasknotesLogger.error(`Error updating ${dateType} date:`, {
@@ -854,7 +860,8 @@ function renderScheduledDateProperty(
 	const isScheduledToday = isTodayTimeAware(scheduled);
 	const isCompleted = plugin.statusManager.isCompletedStatus(task.status);
 	const hideCompletedFromOverdue = plugin.settings?.hideCompletedFromOverdue ?? true;
-	const isScheduledPast = isOverdueTimeAware(scheduled, isCompleted, hideCompletedFromOverdue);
+	const end = task.scheduledEnd && task.scheduledEnd > scheduled ? task.scheduledEnd : undefined;
+	const isScheduledPast = isOverdueTimeAware(end ?? scheduled, isCompleted, hideCompletedFromOverdue);
 
 	const userTimeFormat = plugin.settings.calendarViewSettings.timeFormat;
 	const scheduledLabel = getTaskCardPropertyLabel("scheduled", plugin, propertyLabels);
@@ -888,6 +895,14 @@ function renderScheduledDateProperty(
 		scheduledDateText = tTaskCard(plugin, "scheduledLabel", { label: scheduledLabel, display });
 	}
 
+	if (end) {
+		const endLabel = formatDateTimeForDisplay(end, {
+			dateFormat: getTaskCardDateFormat(end),
+			showTime: false,
+			userTimeFormat,
+		});
+		scheduledDateText += " – " + endLabel;
+	}
 	element.textContent = scheduledDateText;
 	element.classList.add("task-card__metadata-date", "task-card__metadata-date--scheduled");
 	if (isScheduledPast) {

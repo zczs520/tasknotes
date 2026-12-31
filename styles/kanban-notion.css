@@ -194,6 +194,7 @@ body.theme-dark .tasknotes-plugin.tn-tasknotesKanban [data-status-tone="complete
 
 /* Swimlanes become stacked Notion-style groups instead of bordered table rows. */
 .tasknotes-plugin.tn-tasknotesKanban .kanban-view__board--swimlanes {
+    container-type: inline-size;
     flex-direction: column;
     align-items: safe center;
     justify-content: flex-start;
@@ -693,9 +694,15 @@ body.theme-dark .tasknotes-plugin.tn-tasknotesKanban [data-status-tone="complete
     box-shadow: none;
 }
 
-.tasknotes-plugin.tn-tasknotesKanban .task-card > button.tn-kanban-start-task {
+.tasknotes-plugin.tn-tasknotesKanban .task-card__content > .tn-goal-task-attribution {
+    margin-top: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tasknotes-plugin.tn-tasknotesKanban .task-card button.tn-kanban-start-task {
     align-self: flex-start;
-    margin: 6px 0 -3px -6px;
+    margin: -2px 0 -3px -6px;
     padding: 3px 6px;
     height: auto;
     font-size: var(--font-ui-smaller);
@@ -709,7 +716,7 @@ body.theme-dark .tasknotes-plugin.tn-tasknotesKanban [data-status-tone="complete
     transition: background-color 120ms ease, color 120ms ease;
 }
 
-.tasknotes-plugin.tn-tasknotesKanban .task-card > button.tn-kanban-start-task:is(:hover, :focus-visible) {
+.tasknotes-plugin.tn-tasknotesKanban .task-card button.tn-kanban-start-task:is(:hover, :focus-visible) {
     color: var(--text-accent-hover);
     background: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
 }
@@ -833,4 +840,160 @@ body.theme-dark .tasknotes-plugin.tn-tasknotesKanban [data-status-tone="complete
     .tasknotes-plugin.tn-tasknotesKanban .task-card--actively-tracked .task-card__title::after {
         animation: none;
     }
+}
+
+.tasknotes-plugin.tn-tasknotesKanban .kanban-view__column.tn-fit-column {
+    flex: 1 0 220px;
+    min-width: 220px;
+}
+
+.tasknotes-plugin.tn-tasknotesKanban .tn-hide-search .tn-search-box {
+    display: none;
+}
+
+.tasknotes-plugin .tn-lane-selector {
+    position: relative;
+    order: 3;
+    margin-inline-start: auto;
+    font-size: var(--font-ui-small);
+}
+
+.tasknotes-plugin .tn-lane-selector summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    list-style: none;
+    cursor: pointer;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: var(--radius-m);
+    padding: 8px 10px;
+}
+
+.tasknotes-plugin .tn-lane-options {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 4px);
+    z-index: var(--layer-popover);
+    width: min(280px, 80vw);
+    max-height: min(400px, 60vh);
+    overflow: auto;
+    padding: 10px;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-m);
+}
+
+.tasknotes-plugin .tn-lane-selector summary svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+
+.tasknotes-plugin .tn-lane-selector[open] summary svg {
+    transform: rotate(180deg);
+}
+
+.tasknotes-plugin .tn-lane-search {
+    width: 100%;
+}
+
+.tasknotes-plugin .tn-lane-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    border-top: 1px solid var(--background-modifier-border);
+    padding-top: 8px;
+}
+
+.tasknotes-plugin .tn-lane-empty {
+    padding: 14px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.tasknotes-plugin .tn-lane-rows {
+    margin-block: 8px;
+    max-height: min(268px, 36vh);
+    overflow: auto;
+}
+
+.tasknotes-plugin .tn-lane-rows button:not([hidden]) {
+    width: 100%;
+    height: auto;
+    background: transparent;
+    color: var(--text-normal);
+    box-shadow: none;
+    border: 0;
+    white-space: normal;
+    text-align: start;
+    justify-content: space-between;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    border-radius: var(--radius-s);
+    font-size: var(--font-ui-small);
+}
+
+.tasknotes-plugin .tn-lane-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.tasknotes-plugin .tn-lane-grip {
+    display: flex;
+    order: -1;
+    align-items: center;
+    align-self: stretch;
+    cursor: grab;
+    color: var(--text-faint);
+}
+
+.tasknotes-plugin .tn-lane-grip:active {
+    cursor: grabbing;
+    color: var(--text-accent);
+}
+
+.tasknotes-plugin .tn-lane-rows button.is-before:not([hidden]) {
+    box-shadow: inset 0 2px var(--interactive-accent);
+}
+
+.tasknotes-plugin .tn-lane-rows button.is-after:not([hidden]) {
+    box-shadow: inset 0 -2px var(--interactive-accent);
+}
+
+.tasknotes-plugin .tn-lane-rows button[hidden] {
+    display: none;
+}
+
+.tasknotes-plugin .tn-lane-rows button > span:last-child {
+    display: grid;
+    place-items: center;
+    flex: 0 0 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid var(--background-modifier-border-hover);
+    color: transparent;
+}
+
+.tasknotes-plugin .tn-lane-rows button[aria-checked="true"] > span:last-child {
+    background: var(--interactive-accent);
+    border-color: transparent;
+    color: var(--text-on-accent);
+}
+
+.tasknotes-plugin .tn-lane-rows svg {
+    width: 13px;
+    height: 13px;
+    stroke-width: 3px;
+}
+
+.tasknotes-plugin .tn-lane-rows button:not([hidden]):is(:hover, :focus-visible) {
+    background: var(--background-modifier-hover);
 }

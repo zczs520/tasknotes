@@ -552,7 +552,9 @@
 .tn-scheduled-date-popover.tasknotes-plugin {
     position: absolute;
     z-index: var(--layer-popover, 1000);
-    width: 292px;
+    width: min(308px, calc(100vw - 20px));
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
     padding: var(--size-4-3);
     border: 1px solid var(--background-modifier-border);
     border-radius: var(--radius-m);
@@ -562,7 +564,7 @@
 
 .tasknotes-plugin .tn-scheduled-date-popover__quick-actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--size-4-2);
     padding-bottom: var(--size-4-3);
     border-bottom: 1px solid var(--background-modifier-border);
@@ -577,6 +579,40 @@
     font-size: var(--font-ui-small);
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.tasknotes-plugin .tn-plan-modes {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: var(--font-ui-small);
+    padding: 3px;
+    background: var(--background-secondary);
+    border-radius: var(--radius-m);
+}
+
+.tasknotes-plugin .tn-plan-modes button {
+    flex: 1;
+    padding: 4px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--text-muted);
+}
+
+.tasknotes-plugin .tn-plan-modes button[aria-pressed="true"] {
+    background: var(--background-primary);
+    box-shadow: var(--shadow-s);
+    color: var(--text-accent);
+    font-weight: 600;
+}
+
+.tasknotes-plugin .tn-plan-hint {
+    margin-top: 8px;
+    line-height: 30px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--font-ui-small);
 }
 
 .tasknotes-plugin .tn-scheduled-date-popover__calendar {

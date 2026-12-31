@@ -166,6 +166,9 @@ export function buildTaskUpdateRecurrenceUpdates({
 	}
 
 	if (Object.prototype.hasOwnProperty.call(updates, "scheduled")) {
+		if (updates.scheduled !== originalTask.scheduled && !("scheduledEnd" in updates)) {
+			recurrenceUpdates.scheduledEnd = undefined;
+		}
 		const nextTask: TaskInfo = { ...originalTask, ...updates, ...recurrenceUpdates };
 		applyGoogleCalendarRecurringExceptionForScheduledChange(
 			originalTask,
@@ -279,6 +282,10 @@ function removeUnsetMappedFields(
 	updates: TaskUpdateInput,
 	fieldMapper: TaskUpdateFieldMapper
 ): void {
+	if ("scheduledEnd" in updates) {
+		if (updates.scheduledEnd) frontmatter.scheduledEnd = updates.scheduledEnd;
+		else delete frontmatter.scheduledEnd;
+	}
 	if (Object.prototype.hasOwnProperty.call(updates, "due") && updates.due === undefined) {
 		delete frontmatter[fieldMapper.toUserField("due")];
 	}

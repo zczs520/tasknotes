@@ -2111,8 +2111,9 @@ body.theme-dark :is(.tn-goal-modal, .tn-goal-detail-modal, .tn-goals-view, .tn-g
 /* Kanban goal strip: a compact status rail with a non-disruptive overlay. */
 .tn-goal-panel-host--badge {
 	display: flex;
+	order: 4;
 	align-items: center;
-	margin: 0 0 0 auto;
+	margin: 0;
 }
 
 .tn-goal-panel--strip {
@@ -2305,12 +2306,19 @@ body.theme-dark :is(.tn-goal-modal, .tn-goal-detail-modal, .tn-goals-view, .tn-g
 	display: flex;
 	align-items: center;
 	gap: 6px;
-	height: 28px;
-	padding: 5px 11px;
+	height: 40px;
+	padding: 5px 10px;
 	border: 1px solid var(--tn-goal-border);
-	border-radius: 9px;
+	border-radius: 12px;
 	background: var(--tn-goal-soft);
-	font-size: 11.5px;
+	font-size: var(--font-ui-small);
+	font-variant-numeric: tabular-nums;
+}
+
+.tn-goal-strip__badge svg {
+	display: block;
+	width: 16px;
+	height: 16px;
 }
 
 .tn-goal-strip__badge-dot {

@@ -2,15 +2,13 @@
 
 [中文](#中文) · [English](#english) · [Documentation](https://tasknotes.dev/)
 
-![TaskNotes Time](media/readme/tasknotes-time-banner.webp)
+[Install in Obsidian](https://obsidian.md/plugins?id=taskquence) · [Latest release](https://github.com/zczs520/tasknotes/releases/latest) · [Report an issue](https://github.com/zczs520/tasknotes/issues)
 
 ## English
 
-TaskNotes Time is a goal, task, and time management plugin for Obsidian.
+Plan tasks on a Kanban board, track time, and review progress toward your goals in Obsidian.
 
-It brings goal management, task planning, Kanban, time tracking, and visual reviews into one workflow. Every task remains a normal Markdown note in your vault, so you can freely edit, search, link, and back it up.
-
-TaskNotes Time also offers an iOS companion app for recording everyday activities and life events away from your computer, giving you a clearer picture of where your time goes.
+TaskNotes Time keeps each task in a Markdown note in your vault. Link tasks to goals with tags, schedule a day or a date range, and compare your recorded hours with your priorities.
 
 ---
 
@@ -58,9 +56,9 @@ Every task in TaskNotes Time is a normal Markdown note.
 
 Manage tasks visually with a Notion-style Kanban experience.
 
-- Organize tasks by status and tag swimlanes
+- Switch between status and project columns, then choose and reorder swim lanes
 - Drag cards to update task status
-- Search, filter by date, and customize board appearance
+- Find tasks that overlap a day, week, month, or custom date range
 
 #### 4. Time tracking
 
@@ -85,22 +83,6 @@ Review your time by day, week, month, or year.
 - Review task rankings and long-term trends
 
 Use tags such as work, study, creativity, exercise, and life to build your own personal time ledger.
-
-#### 6. iOS companion
-
-<p align="center">
-  <img src="media/readme/ios-app.webp" width="452" alt="TaskNotes Time iOS time statistics">
-</p>
-
-The TaskNotes Time iOS app helps you continue recording when you are away from your computer.
-
-- Create everyday activities and life events on iPhone
-- Record when an activity starts, ends, and how long it lasts
-- Use your Obsidian sync service across devices
-
-Installing the Obsidian plugin and iOS app alone does not automatically connect your vault. Follow the connection instructions in the iOS app and verify the setup with a test task first.
-
-Search for `TaskNotes Time` in the App Store to download the iOS app.
 
 ### Installation
 
@@ -134,7 +116,6 @@ Its main areas of focus are:
 - Connecting goals, tasks, and real time investment
 - A task capture workflow designed for Chinese users
 - Redesigned Kanban and time-statistics experiences
-- Companion use between Obsidian and TaskNotes Time for iOS
 
 ### Feedback
 
@@ -148,11 +129,9 @@ TaskNotes Time is released under the [MIT License](LICENSE). You may use, modify
 
 ## 中文
 
-TaskNotes Time 是一款面向 Obsidian 的目标、任务与时间管理插件。
+用 TaskNotes Time 在 Obsidian 里规划任务、记录时间、复盘目标进度。
 
-它将目标管理、任务规划、看板管理、时间追踪与统计复盘整合在 Obsidian 中。每一个任务仍然是知识库里的普通 Markdown 笔记，你可以自由查看、编辑、搜索、关联和备份。
-
-TaskNotes Time 还提供配套的 iOS App，方便你在手机端记录日常事项与生活事件，更完整地了解自己的时间都花在了哪里。
+每个任务都是知识库中的一篇 Markdown 笔记。用标签把任务关联到目标，在看板上安排一天或一段时间，再用实际投入的工时回顾哪些目标得到了关注。
 
 ---
 
@@ -200,9 +179,9 @@ TaskNotes Time 将目标、任务和时间记录连接在同一套系统中。�
 
 TaskNotes Time 提供类似 Notion 的看板，让你通过拖放快速管理任务。
 
-- 按状态和标签泳道整理任务
+- 按状态或项目分列，选择要显示的泳道并拖动排序
 - 通过拖放快速调整任务状态
-- 支持搜索、日期筛选和自定义看板样式
+- 按天、周、月或自定义日期范围筛选，跨周任务在涉及的每周都会显示
 
 #### 4. 时间追踪
 
@@ -227,22 +206,6 @@ TaskNotes Time 提供日、周、月、年多个维度的时间统计。
 - 查看任务用时排行与长期趋势
 
 你可以使用“工作、学习、创作、运动、生活”等标签，逐渐建立自己的生活时间账本。
-
-#### 6. iOS 配套使用
-
-<p align="center">
-  <img src="media/readme/ios-app.webp" width="452" alt="TaskNotes Time iOS 时间统计">
-</p>
-
-TaskNotes Time 提供配套的 iOS App，方便你离开电脑后继续记录。
-
-- 在 iPhone 上创建日常事项和生活事件
-- 随时记录一段活动的开始、结束与用时
-- 配合 Obsidian 同步服务在不同设备间使用
-
-仅安装 Obsidian 插件和 iOS App 不会自动连接知识库。请按照 iOS App 内的接入说明完成配置，并先使用测试任务确认同步正常。
-
-在 App Store 搜索 `TaskNotes Time` 即可下载使用。
 
 ### 安装方法
 
@@ -276,7 +239,6 @@ TaskNotes Time 主要强化了：
 - 目标、任务与时间投入的关联和复盘
 - 更符合中文用户习惯的任务创建方式
 - 重新设计的看板与时间统计
-- Obsidian 与 TaskNotes Time iOS App 的配套使用
 
 ### 问题反馈
 

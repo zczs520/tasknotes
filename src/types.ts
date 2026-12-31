@@ -458,6 +458,7 @@ export interface TaskInfo {
 	status: string;
 	priority: string;
 	due?: string;
+	scheduledEnd?: string; // Inclusive last planned day, independent of the due date
 	scheduled?: string; // Date (YYYY-MM-DD) when task is scheduled to be worked on
 	path: string;
 	archived: boolean;

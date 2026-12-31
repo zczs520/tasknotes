@@ -306,6 +306,17 @@ export const pt: TranslationTree = {
 		},
 		basesViewSettings: {
 			kanban: {
+				toolbar: "Barra de ferramentas",
+				searchBox: "Caixa de pesquisa",
+				filterBar: "Filtro de tempo",
+				layoutSwitch: "Alternar colunas",
+				searchLanes: "Pesquisar raias",
+				noLane: "Sem grupo",
+				noLanesFound: "Nenhuma raia encontrada",
+				laneSelector: "Seletor de raias",
+				fitColumns: "Ajustar colunas ao quadro",
+				dimensions: "Dimensões do quadro",
+				visibleSwimLanes: "Raias visíveis",
 				projectColumns: "Mostrar projetos em colunas e status em linhas",
 			},
 		},
@@ -343,6 +354,7 @@ export const pt: TranslationTree = {
 			reorderSwimLane: 'Arraste para reordenar a raia "{swimLane}"',
 			tagsLabel: "Tags",
 			timeFilter: {
+				selectEnd: "Selecionar data final",
 				ariaLabel: "Filtrar por {field}",
 				fieldButtonLabel: "Campo de data: {field}",
 				fields: {
@@ -3388,6 +3400,11 @@ export const pt: TranslationTree = {
 			dailyTooltip: "Nota diária",
 		},
 		taskCard: {
+			scheduledPicker: {
+				duration: "Um dia",
+				dates: "Intervalo",
+				selectStart: "Selecionar data inicial",
+			},
 			labels: {
 				due: "Vencimento",
 				scheduled: "Programado",

@@ -743,6 +743,14 @@ export function getConfiguredKanbanOrder(
 	return orders[propertyId] ?? orders[stripPropertyPrefix(propertyId)];
 }
 
+/** Replace just the included keys, retaining filtered-out lanes in their slots. */
+export function mergeKanbanOrder(previous: readonly string[], ordered: readonly string[]): string[] {
+	const present = new Set(ordered);
+	let index = 0;
+	const merged = previous.map((key) => present.has(key) ? ordered[index++] : key);
+	return merged.concat(ordered.slice(index));
+}
+
 export function moveKanbanOrderKey(
 	order: readonly string[],
 	draggedKey: string,

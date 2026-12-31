@@ -307,6 +307,17 @@ export const de: TranslationTree = {
 		},
 		basesViewSettings: {
 			kanban: {
+				toolbar: "Werkzeugleiste",
+				searchBox: "Suchfeld",
+				filterBar: "Zeitfilter",
+				layoutSwitch: "Spaltenwechsel",
+				searchLanes: "Bahnen durchsuchen",
+				noLane: "Ohne Gruppe",
+				noLanesFound: "Keine passenden Bahnen",
+				laneSelector: "Bahnauswahl",
+				fitColumns: "Spaltenbreite automatisch anpassen",
+				dimensions: "Boardgröße",
+				visibleSwimLanes: "Sichtbare Bahnen",
 				projectColumns: "Projekte als Spalten und Status als Zeilen anzeigen",
 			},
 		},
@@ -344,6 +355,7 @@ export const de: TranslationTree = {
 			reorderSwimLane: "Ziehen, um die Schwimmbahn „{swimLane}“ neu anzuordnen",
 			tagsLabel: "Tags",
 			timeFilter: {
+				selectEnd: "Enddatum wählen",
 				ariaLabel: "Nach {field} filtern",
 				fieldButtonLabel: "Datumsfeld: {field}",
 				fields: {
@@ -3401,6 +3413,11 @@ export const de: TranslationTree = {
 			dailyTooltip: "Tägliche Notiz",
 		},
 		taskCard: {
+			scheduledPicker: {
+				duration: "Einzelner Tag",
+				dates: "Zeitraum",
+				selectStart: "Startdatum wählen",
+			},
 			labels: {
 				due: "Fällig",
 				scheduled: "Geplant",
